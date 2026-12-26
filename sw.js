@@ -2,7 +2,7 @@
    Guarda somente os arquivos da interface (lista abaixo), para abrir offline.
    NUNCA guarda dados de pacotes, endereços ou backups: esses ficam no armazenamento local do navegador (IndexedDB), fora do cache.
    Para publicar uma versão nova: mude VERSION (ex.: 1.0.1) e publique sw.js junto com os demais arquivos. */
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
 /* o nome inclui o caminho: sites diferentes no mesmo domínio não apagam o cache um do outro */
 var PREFIXO = 'logi-smart:' + self.registration.scope + ':';
 var CACHE = PREFIXO + VERSION;

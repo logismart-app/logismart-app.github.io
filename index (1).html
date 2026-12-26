@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2UDRFPTcrQsMURCV6lSFHTdUlQObUZR+1bDAA0QYFCo=' 'sha256-QKulqv1z5K27KHLSeIAuLfcTvOtyWjSFwCCMSeAe7vk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2457C5">
+<meta name="description" content="Inteligência e Gestão Logística">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LOGI SMART">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>LOGI SMART · Inteligência que move a logística</title>
+<style>
+:root{--bg:#F4F2EC;--card:#fff;--ink:#11222E;--muted:#4A5866;--line:#D9D4C7;--blue:#2457C5;--green:#17714A;--amber:#8A5300;--red:#B3261E;--greenbg:#E0F0E7;--amberbg:#FCE9B8;--redbg:#F6D4CE;--soft:#EEF3FC;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{background:var(--ink);color:#F7F5F0;padding:14px 20px 0}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:24px;letter-spacing:.02em}.brand p{margin:0;color:#C9D3DB;font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+nav button{background:transparent;color:#C9D3DB;border:0;border-radius:10px 10px 0 0;padding:10px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--bg);color:var(--ink)}
+.bar2{background:#E9E5DA;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;border-bottom:1px solid var(--line)}
+.bar2 label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:2px}
+.bar2 select,.bar2 input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:20px}h3{margin:16px 0 8px;font-size:17px}
+.hidden{display:none!important}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 14px;background:var(--blue);color:#fff;cursor:pointer}
+button.sec{background:#E9E5DA;color:var(--ink)}button.dan{background:var(--red)}button.sm{padding:4px 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #F2B134;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+label.f select,label.f input,label.f textarea,.inl input,.inl select{font:inherit;color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{width:100%;min-height:80px}
+.note{font-size:14px;color:var(--muted)}
+.warn{background:var(--amberbg);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;margin:10px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--muted)}.kpi b{font-size:26px;line-height:1.2}
+.ins{background:var(--soft);border-radius:12px;padding:10px 16px}.ins li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.clk{cursor:pointer}tr.clk:hover{background:#F6F3EA}
+.tw{overflow-x:auto}
+.bar{display:inline-block;width:80px;height:10px;background:#E9E5DA;border-radius:6px;vertical-align:middle;margin-right:6px;overflow:hidden}
+.bar span{display:block;height:100%}.bar .ok{background:var(--green)}.bar .amber{background:#D99A1F}.bar .red{background:var(--red)}
+.b{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.b.ok{background:var(--greenbg);color:var(--green)}.b.amber{background:var(--amberbg);color:var(--amber)}.b.red{background:var(--redbg);color:var(--red)}.b.gray{background:#E9E5DA;color:var(--muted)}
+.drop{display:block;border:2px dashed var(--blue);border-radius:12px;padding:24px;text-align:center;background:var(--soft);cursor:pointer}
+.drop.over{background:#DCE7FB}.drop b{display:block;font-size:18px}
+.mapwrap{position:relative}
+canvas#map{width:100%;height:540px;border:1px solid var(--line);border-radius:12px;background:#F7F5F0;touch-action:none;cursor:grab;display:block}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;padding:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:8px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}canvas#map{height:420px}}
+.prog{height:12px;background:#E9E5DA;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);width:0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}.checks label{display:flex;gap:6px;align-items:center;font-size:15px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+@media print{.top,.bar2,.noprint,.warn,#toast{display:none!important}.tab:not(.active){display:none!important}body{background:#fff}.card{border:0;padding:0}}
+.pwa-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.pwa-bar button{background:#6B2FA0;font-size:14px;padding:6px 12px}
+#updBar{position:fixed;left:12px;right:12px;bottom:12px;background:#4A2A8C;color:#fff;padding:12px 16px;border-radius:12px;z-index:10;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#updBar button{background:#fff;color:#4A2A8C}
+#netBadge{font-size:13px;background:#FCE9B8;color:#5a3a00;padding:2px 10px;border-radius:999px}
+.cols>*,.card{min-width:0}
+@media(max-width:480px){.mapwrap,canvas#map{max-width:100%}main .row>*,main select,main input{max-width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>LOGI SMART</h1><p>Inteligência que move a logística · Macaé/RJ</p><span class="pwa-bar noprint"><span id="netBadge" class="hidden">Sem internet · interface offline</span><button id="btnInstall" type="button" class="hidden">Instalar aplicativo</button></span></div>
+  <nav id="tabs" role="tablist" aria-label="Módulos"></nav>
+</header>
+<div class="bar2 noprint" id="bar">
+  <label>Transportadora<select id="fT"><option value="__all">Todas</option></select></label>
+  <label>Período<select id="fP"><option value="all">Todo o histórico</option><option value="mes">Este mês</option><option value="mesant">Mês passado</option><option value="30d">Últimos 30 dias</option><option value="ano">Este ano</option><option value="cust">Personalizado</option></select></label>
+  <label>De<input type="date" id="fFrom"></label>
+  <label>Até<input type="date" id="fTo"></label>
+  <span class="note" id="cnt" role="status"></span>
+</div>
+<div class="warn hidden" id="demoBanner">Há dados de DEMONSTRAÇÃO (fictícios) neste sistema. <button class="sec sm" id="btnDelDemo" type="button">Apagar dados de demonstração</button></div>
+<div id="updBar" class="hidden noprint"><span>Há uma nova versão do LOGI SMART.</span><button type="button" id="btnUpd">Atualizar agora</button></div>
+<div class="warn hidden" id="dbWarn">Este navegador bloqueou o armazenamento local. Os dados vão sumir ao fechar a página. Use outra janela (não anônima) ou outro navegador e faça backups em "Dados e LGPD".</div>
+
+<main>
+<!-- INÍCIO -->
+<section id="t-inicio" class="tab">
+  <div class="card hidden" id="emptyCard"><h2>Bem-vindo ao LOGI SMART</h2>
+    <p>Ainda não há dados. Para começar: <b>1)</b> exporte do sistema da transportadora a lista de entregas em CSV ou Excel, <b>2)</b> vá em <b>Importar</b> e <b>3)</b> volte aqui. Quer só conhecer o sistema? Carregue dados de demonstração (fictícios, apagáveis com um clique).</p>
+    <div class="row"><button type="button" data-go="importar">Ir para Importar</button><button type="button" class="sec" id="btnDemo1">Carregar dados de demonstração</button></div></div>
+  <div class="kpis" id="kIni"></div>
+  <div class="card"><h2>Indicadores por transportadora</h2><div class="tw" id="tPorT" tabindex="0" role="region" aria-label="Tabela por transportadora"></div><p class="note">Respeita o período escolhido. Clique em uma linha para filtrar todo o sistema por aquela transportadora. Motivos: os três mais frequentes entre insucessos e devoluções.</p></div>
+  <div class="card"><h2>Alertas e leitura automática</h2><ul class="ins" id="alerts"></ul><p class="note">Limites e metas são ajustáveis em "Dados e LGPD". Servem para destacar, não são metas oficiais de nenhuma transportadora.</p></div>
+</section>
+
+<!-- IMPORTAR -->
+<section id="t-importar" class="tab hidden">
+  <div class="card"><h2>1. Escolher o arquivo</h2>
+    <label class="drop" id="drop" for="file"><b>Clique ou arraste o arquivo (CSV ou Excel .xlsx)</b><span class="note">Os dados ficam só neste computador. Cada importação é somada ao histórico (base do relatório mensal e anual).</span></label>
+    <input id="file" type="file" accept=".csv,.txt,.xlsx" class="hidden">
+    <div class="row"><button class="sec" id="btnDemo2" type="button">Carregar dados de demonstração (fictícios)</button></div>
+    <p class="note" id="impMsg" role="status"></p></div>
+  <div class="card hidden" id="impCard"><h2>2. Conferir as colunas</h2>
+    <p class="note">O sistema tenta adivinhar. Só <b>Status</b> é obrigatório. Colunas que você não escolher não serão guardadas (privacidade).</p>
+    <div class="grid" id="impFields"></div>
+    <div class="grid" style="margin-top:12px"><label class="f">Transportadora deste arquivo (se não houver coluna)<input id="impCarrier" placeholder="Ex.: SHOPEE, LOGGI, MERCADO LIVRE, IMILE, JET EXPRESS"></label><label class="f">Data dos pacotes (se não houver coluna de data)<input type="date" id="impDate"></label></div>
+    <h3>3. O que cada status significa</h3><div id="impStatus" class="grid"></div>
+    <div class="row"><button id="btnImport" type="button">Importar para o histórico</button><span class="note">Se o arquivo tiver código do pacote, reimportar atualiza o status em vez de duplicar.</span></div></div>
+  <div class="card"><h2>Importações feitas</h2><div class="tw" id="impList" tabindex="0" role="region" aria-label="Tabela"></div></div>
+</section>
+
+<!-- ANÁLISE -->
+<section id="t-analise" class="tab hidden">
+  <div class="card"><h2>Onde estão os insucessos e as devoluções</h2>
+    <div class="grid"><label class="f">Volume mínimo por item (pacotes finalizados)<input id="a_minVol" type="number" min="1"></label><label class="f">Atenção abaixo de (% conclusão)<input id="a_yel" type="number" min="1" max="100"></label><label class="f">Crítica abaixo de (% conclusão)<input id="a_red" type="number" min="1" max="100"></label></div>
+    <p class="note">Conclusão = entregues ÷ (entregues + insucessos + devolvidos). Pacotes pendentes ou em rota não entram na conta. Resultado por entregador depende da zona e da carga: não use isoladamente para avaliar desempenho de pessoas.</p></div>
+  <div class="card"><h3>Por transportadora</h3><div class="tw" id="aT" tabindex="0" role="region" aria-label="Tabela"></div></div>
+  <div class="card"><h3>Por rota / zona (pior primeiro)</h3><div class="tw" id="aR" tabindex="0" role="region" aria-label="Tabela"></div><div class="row"><button class="sec sm" data-exp="aR" type="button">Exportar CSV</button></div></div>
+  <div class="card"><h3>Principais motivos de insucesso</h3><div class="tw" id="aM" tabindex="0" role="region" aria-label="Tabela"></div></div>
+  <div class="card"><h3>Por bairro (pior primeiro)</h3><div class="tw" id="aB" tabindex="0" role="region" aria-label="Tabela"></div><div class="row"><button class="sec sm" data-exp="aB" type="button">Exportar CSV</button></div></div>
+  <div class="card"><h3>Por entregador (pior primeiro)</h3><div class="tw" id="aE" tabindex="0" role="region" aria-label="Tabela"></div><div class="row"><button class="sec sm" data-exp="aE" type="button">Exportar CSV</button></div></div>
+</section>
+
+<!-- MENSAL E ANUAL -->
+<section id="t-periodos" class="tab hidden">
+  <div class="card"><h2>Desenvolvimento mensal e anual</h2>
+    <div class="row noprint"><label class="inl">Visão: <select id="pMode"><option value="mensal">Mensal</option><option value="anual">Anual</option></select></label><label class="inl">Meta de conclusão (%) <input id="pMeta" type="number" min="1" max="100" style="width:80px"></label><button class="sec sm" id="pExp" type="button">Exportar CSV</button><button class="sec sm" id="pPrint" type="button">Imprimir / salvar PDF</button></div>
+    <div id="pChart"></div><p class="note">Barras: pacotes finalizados. Linha: % de conclusão. Linha tracejada: a meta que você definiu (não é meta oficial).</p></div>
+  <div class="card"><div class="tw" id="pTab" tabindex="0" role="region" aria-label="Tabela"></div><p class="note noprint">Clique em uma linha para ver o detalhe do período.</p></div>
+  <div class="card hidden" id="pDet"></div>
+</section>
+
+<!-- CAPACIDADE -->
+<section id="t-capacidade" class="tab hidden">
+  <div class="card"><h2>Capacidade real por entregador</h2>
+    <div class="grid"><label class="f">Meta de conclusão para considerar o dia "bom" (%)<input id="c_meta" type="number" min="1" max="100"></label><label class="f">Fator de margem F (0,5 a 1)<input id="c_F" type="number" min="0.5" max="1" step="0.05"></label><label class="f">Mínimo de dias de histórico<input id="c_dias" type="number" min="1"></label></div>
+    <p class="note"><b>Carga de referência</b> = mediana de pacotes nos dias em que o entregador atingiu a meta. <b>Recomendada</b> = referência × F. É uma capacidade <b>observada</b> nos dados, não um limite oficial. Dispersão = distância média em linha reta até o centro do dia (não é distância por rua).</p></div>
+  <div class="card"><div class="tw" id="cTab" tabindex="0" role="region" aria-label="Tabela"></div><div class="row"><button class="sec sm" id="cExp" type="button">Exportar CSV</button></div></div>
+</section>
+
+<!-- DISTRIBUIÇÃO -->
+<section id="t-distribuicao" class="tab hidden">
+  <div class="card"><h2>Distribuição sugerida dos pacotes</h2>
+    <p class="note">Sugere quem leva cada zona respeitando a capacidade e o histórico de cada entregador na zona. Agrupa por <b>zona/bairro</b>, não por distância de rua. O administrador revisa e altera antes de usar.</p>
+    <div class="grid"><label class="f">Pacotes pendentes (status "Pendente") da data<select id="dsDate"></select></label>
+    <label class="f">Ou digite zona;quantidade (uma por linha)<textarea id="dsManual" placeholder="Zona A;35&#10;Zona B;28"></textarea></label></div>
+    <h3>Entregadores disponíveis amanhã</h3><div class="tw" id="dsDrv" tabindex="0" role="region" aria-label="Tabela"></div>
+    <div class="row"><label class="inl"><input type="checkbox" id="dsCor"> Incluir coringa, capacidade: <input id="dsCorCap" type="number" aria-label="Capacidade do coringa" min="1" value="30" style="width:80px"></label><button id="dsGo" type="button">Gerar sugestão</button></div></div>
+  <div class="card hidden" id="dsRes"><h3>Sugestão (edite se necessário)</h3><div class="tw" id="dsPlan" tabindex="0" role="region" aria-label="Tabela"></div><h3>Resumo por entregador</h3><div class="tw" id="dsSum" tabindex="0" role="region" aria-label="Tabela"></div><div class="row"><button class="sec sm" id="dsExp" type="button">Exportar plano (CSV)</button></div></div>
+</section>
+
+<!-- MAPA -->
+<section id="t-mapa" class="tab hidden">
+  <div class="card"><h2>LOGI GEO · mapa e inteligência territorial</h2>
+    <div class="checks noprint"><label><input type="checkbox" id="lyPts" checked> Pontos</label><label><input type="checkbox" id="lyHeat"> Calor de insucessos</label><label><input type="checkbox" id="lyAreas" checked> Áreas de entrega</label><label><input type="checkbox" id="lyBg"> Fundo de mapa (se configurado)</label></div>
+    <div class="grid" style="margin:10px 0"><label class="f">Entregador<select id="mE"></select></label><label class="f">Bairro<select id="mB"></select></label><label class="f">Situação<select id="mS"><option value="">Todas</option><option value="E">Entregue</option><option value="I">Insucesso</option><option value="D">Devolvido</option><option value="P">Pendente / em rota</option></select></label></div>
+    <div class="legend" id="mLeg"></div>
+    <div class="mapwrap"><canvas id="map" tabindex="0" role="img" aria-label="Mapa de pacotes. Use os botões para aproximar e afastar."></canvas><div class="zoom"><button type="button" id="mZi" aria-label="Aproximar">+</button><button type="button" id="mZo" aria-label="Afastar">−</button><button type="button" class="sec" id="mFit" aria-label="Ajustar">⌖</button></div></div>
+    <p class="note" id="mInfo"></p></div>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Pacote selecionado</h3><div id="mSel"><p class="note">Clique em um ponto do mapa.</p></div></div>
+      <div class="card"><h3>Qualidade dos endereços e localização</h3><div id="gStats"></div>
+        <div class="row"><button type="button" id="gRun">Localizar endereços sem coordenada</button><button type="button" class="sec" id="gStop" disabled>Parar</button></div><div class="prog hidden" id="gProg"><i></i></div><p class="note" id="gMsg" role="status"></p>
+        <h3>Fila de revisão (precisa de conferência humana)</h3><div class="tw" id="gQueue" tabindex="0" role="region" aria-label="Tabela"></div></div>
+    </div>
+    <div>
+      <div class="card"><h3>Áreas de entrega</h3><div class="row"><button type="button" id="aNew" class="sec">Desenhar nova área</button></div><div id="aDraw" class="hidden"><label class="f">Nome da área<input id="aName"></label><label class="f">Entregador responsável<select id="aDrv"></select></label><div class="row"><button type="button" id="aOk">Concluir área</button><button type="button" class="sec" id="aCancel">Cancelar</button></div><p class="note">Clique no mapa para marcar os cantos (mínimo 3).</p></div><div class="tw" id="aList" tabindex="0" role="region" aria-label="Tabela"></div></div>
+      <div class="card"><h3>Regiões críticas e de maior volume</h3><div class="tw" tabindex="0" role="region" aria-label="Regiões críticas" id="gCrit"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DADOS -->
+<section id="t-dados" class="tab hidden">
+  <div class="card"><h2>Configurações</h2><div class="grid" id="setForm"></div><div class="row"><button type="button" id="setSave">Salvar configurações</button></div></div>
+  <div class="card"><h2>Backup e restauração</h2><p class="note">Os dados ficam neste navegador. Apagar os dados do navegador apaga o LOGI SMART. Faça backup toda semana e guarde o arquivo em local seguro (ele contém dados dos pacotes).</p><div class="row"><button type="button" id="bkExp">Baixar backup (JSON)</button><label class="btn sec" for="bkFile" style="display:inline-block">Restaurar backup…</label><input type="file" id="bkFile" accept=".json" class="hidden"></div></div>
+  <div class="card"><h2>LGPD e retenção de dados</h2>
+    <div class="grid"><label class="f">Remover endereço, CEP e coordenadas de registros com mais de (dias)<input id="rtDays" type="number" min="1" value="90"></label><label class="f">Apagar todos os registros anteriores a<input id="rtDate" type="date"></label></div>
+    <div class="row"><button class="sec" id="rtAnon" type="button">Anonimizar localização antiga</button><button class="sec" id="rtDel" type="button">Apagar registros antigos</button><button class="dan" id="rtAll" type="button">Apagar TUDO</button></div>
+    <ul class="note"><li>O sistema guarda só as colunas que você escolheu na importação.</li><li>Não há rastreamento de entregadores. O sistema não coleta localização de celular. Qualquer rastreamento futuro exige finalidade, transparência e base legal.</li><li>Este é um sistema local de um usuário. Perfis de acesso, separação de dados entre transportadoras e registro de acessos exigem a versão com servidor (próxima fase).</li><li>Evite importar nome do destinatário, telefone e documento: não são necessários para as análises.</li></ul></div>
+  <div class="card"><h2>O que este sistema faz e o que ainda não faz</h2><ul class="note"><li><b>Faz:</b> importa CSV/Excel, acumula histórico, relatórios mensal e anual, capacidade por entregador, distribuição sugerida por zona, mapa próprio, áreas, regiões críticas, geocodificação com cache e revisão humana, backup.</li><li><b>Não faz (ainda):</b> roteirização por ruas com OR-Tools, distância e tempo pela malha viária, PostGIS, login multiusuário, integração direta com as transportadoras. As distâncias aqui são sempre em <b>linha reta</b>.</li></ul></div>
+  <div class="card" id="pwaCard"><h2>Aplicativo no celular (PWA)</h2>
+    <p class="note">Instalável pelo Chrome do Android. A interface abre sem internet; os dados continuam só neste aparelho (armazenamento local) e nunca ficam no cache do aplicativo. Cada aparelho tem seus próprios dados: use backup e restauração para levar de um para outro.</p>
+    <p>Situação: <b id="pwaStatus">verificando…</b> · Versão do aplicativo: <b id="pwaVer">—</b></p>
+    <div class="row"><button type="button" class="sec" id="btnInstall2">Instalar aplicativo</button><button type="button" class="sec" id="btnChkUpd">Verificar atualização</button></div>
+    <p class="note">Se o botão de instalar não aparecer: no Chrome, toque nos três pontinhos (⋮) e em "Instalar aplicativo" ou "Adicionar à tela inicial".</p></div>
+</section>
+</main>
+<div id="toast" class="hidden" role="status"></div>
+
+<script>
+(function(){'use strict';
+/* ================= utilidades ================= */
+var $=function(i){return document.getElementById(i);};
+var norm=function(s){return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var p2=function(n){return String(n).padStart(2,'0');};
+var pct=function(x){return (x*100).toFixed(1).replace('.',',')+'%';};
+var fmtN=function(n){return Number(n).toLocaleString('pt-BR');};
+var ymd=function(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());};
+var mlabel=function(m){return m.length===7?m.slice(5)+'/'+m.slice(0,4):m;};
+function median(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y;}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function hav(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);}
+function dl(name,rows){var q=function(v){if(typeof v==='number')return String(v).replace('.',',');v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};save(new Blob(['\uFEFF'+rows.map(function(r){return r.map(q).join(';');}).join('\r\n')],{type:'text/csv;charset=utf-8'}),name);}
+var toastT;function toast(m){var t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('hidden');},4500);}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function parseLL(s){var m=String(s).replace(/,/g,' ').match(/-?\d+(?:\.\d+)?/g);if(!m||m.length<2)return null;var la=+m[0],lo=+m[1];if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)return null;return [la,lo];}
+function parseDate(v){v=String(v==null?'':v).trim();if(!v)return '';var m,y,mo,d;
+  if((m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))){y=+m[1];mo=+m[2];d=+m[3];}
+  else if((m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=2000;}
+  else if(/^\d+(\.\d+)?$/.test(v)&&+v>20000&&+v<80000){var dt=new Date(Date.UTC(1899,11,30)+Math.floor(+v)*864e5);return dt.toISOString().slice(0,10);}
+  else return '';
+  if(y<2000||y>2100)return '';var iso=y+'-'+p2(mo)+'-'+p2(d);return dataReal(iso)?iso:'';}
+function dataReal(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return false;var t=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return t.getUTCFullYear()===+m[1]&&t.getUTCMonth()===m[2]-1&&t.getUTCDate()===+m[3];}
+
+/* ================= banco local (IndexedDB) ================= */
+var db=null,dbFechado=false,STORES=['pacotes','imports','geocache','geolog','areas','settings'];
+function openDB(){return new Promise(function(res){try{var r=indexedDB.open('logismart',1);r.onupgradeneeded=function(){STORES.forEach(function(n){if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'});});};r.onsuccess=function(){db=r.result;db.onversionchange=function(){db.close();db=null;dbFechado=true;try{toast('O banco de dados mudou em outra aba. Recarregue a página.');}catch(x){}};res(true);};r.onerror=function(){res(false);};r.onblocked=function(){res(false);};}catch(e){res(false);}});}
+function rq(r){return new Promise(function(res,rej){r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function dbAll(n){return db?rq(db.transaction(n,'readonly').objectStore(n).getAll()):Promise.resolve([]);}
+function txRun(n,fn){return new Promise(function(res,rej){if(dbFechado){toast('Não foi gravado. Recarregue a página.');return rej(new Error('banco fechado'));}if(!db)return res();var t=db.transaction(n,'readwrite');
+  t.oncomplete=function(){res();};t.onabort=function(){var e=t.error||new Error('gravação cancelada');try{toast('Não foi possível gravar: '+(e.message||e.name));}catch(x){}rej(e);};
+  try{fn(t.objectStore(n));}catch(e){t.abort();}});}
+function dbPut(n,o){return txRun(n,function(s){s.put(o);});}
+function dbDel(n,id){return txRun(n,function(s){s.delete(id);});}
+function dbClear(n){return txRun(n,function(s){s.clear();});}
+function dbBulk(n,list){return list.length?txRun(n,function(s){list.forEach(function(o){s.put(o);});}):Promise.resolve();}
+function dbBulkDel(n,ids){return ids.length?txRun(n,function(s){ids.forEach(function(i){s.delete(i);});}):Promise.resolve();}
+
+/* ================= estado ================= */
+var DEF={yel:90,red:80,minVol:20,meta:90,F:0.9,minDias:5,minCel:10,cidade:'Macaé',uf:'RJ',lat:-22.371,lon:-41.787,raio:40,geoProv:'off',geoUrl:'',geoMax:100,geoInt:1.1,tileUrl:'',tileAttr:''};
+var SET=Object.assign({},DEF),P=[],IMPORTS=[],AREAS=[],GEOLOG=[],GC=new Map(),FL={t:'__all',from:'',to:''},_R=null,cur='inicio';
+var CARRIERS=['IMILE','JET EXPRESS','LOGGI','MERCADO LIVRE','SHOPEE'];
+function canonT(v){var n=norm(v||'');if(/imile/.test(n))return 'IMILE';if(/jet|j&t|jt express/.test(n))return 'JET EXPRESS';if(/loggi/.test(n))return 'LOGGI';if(/mercado|meli|mlb/.test(n))return 'MERCADO LIVRE';if(/shopee|spx/.test(n))return 'SHOPEE';return String(v||'').trim();}
+function tOK(p){return FL.t==='__all'||(FL.t==='__other'?CARRIERS.indexOf(p.t)<0:p.t===FL.t);}
+function RP(){return P.filter(function(p){return (!FL.from||p.d>=FL.from)&&(!FL.to||p.d<=FL.to);});}
+function R(){return _R||(_R=P.filter(function(p){return tOK(p)&&(!FL.from||p.d>=FL.from)&&(!FL.to||p.d<=FL.to);}));}
+function dirty(){_R=null;}
+function saveSet(){return dbPut('settings',Object.assign({id:'cfg'},SET));}
+var COLOR={E:'#17714A',I:'#D99A1F',D:'#B3261E',P:'#5B7FD6'},SNAME={E:'Entregue',I:'Insucesso',D:'Devolvido',P:'Pendente / em rota'};
+function agg(rows,kf){var m=new Map();rows.forEach(function(p){var k=kf(p)||'(vazio)',o=m.get(k);if(!o){o={k:k,e:0,i:0,d:0,p:0};m.set(k,o);}o[p.s==='E'?'e':p.s==='I'?'i':p.s==='D'?'d':'p']++;});return Array.from(m.values()).map(function(o){o.fin=o.e+o.i+o.d;o.all=o.fin+o.p;o.rate=o.fin?o.e/o.fin:0;return o;});}
+function cls(rate){var q=rate*100;return q<SET.red?'red':q<SET.yel?'amber':'ok';}
+var LAB={red:'Crítica',amber:'Atenção',ok:'OK'};
+function badge(rate,fin){if(!fin)return '<span class="b gray">Sem dados</span>';var c=cls(rate);return '<span class="b '+c+'">'+LAB[c]+'</span>';}
+function barCell(rate){var c=cls(rate);return '<span class="bar"><span class="'+c+'" style="width:'+Math.round(rate*100)+'%"></span></span><b>'+pct(rate)+'</b>';}
+
+/* ================= leitura de arquivos ================= */
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');var first=text.split(/\r?\n/,1)[0]||'',best=';',bn=0;[';',',','\t'].forEach(function(c){var n=first.split(c).length;if(n>bn){bn=n;best=c;}});
+  var rows=[],row=[],cur='',q=false,i,ch;
+  for(i=0;i<text.length;i++){ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===best){row.push(cur);cur='';}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';if(row.length>1||row[0]!=='')rows.push(row);row=[];}
+    else cur+=ch;}
+  if(cur!==''||row.length){row.push(cur);if(row.length>1||row[0]!=='')rows.push(row);}return rows;}
+function decodeBuf(buf){var t=new TextDecoder('utf-8').decode(buf);if(t.indexOf('\uFFFD')>=0)t=new TextDecoder('windows-1252').decode(buf);return t;}
+async function inflateRaw(u8){var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer());}
+async function unzip(buf){var u8=new Uint8Array(buf),dv=new DataView(buf),e=-1,i;
+  for(i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('Arquivo Excel inválido');
+  var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),files={};
+  for(var k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;var meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    files[new TextDecoder().decode(u8.subarray(p+46,p+46+nl))]={meth:meth,cs:cs,lo:lo};p+=46+nl+xl+cl;}
+  return {get:async function(name){var f=files[name];if(!f)return null;var s=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),d=u8.subarray(s,s+f.cs);return new TextDecoder().decode(f.meth===0?d:await inflateRaw(d));}};}
+async function readXlsx(buf){var z=await unzip(buf),dom=function(s){return new DOMParser().parseFromString(s,'application/xml');},ss=[],sst=await z.get('xl/sharedStrings.xml');
+  if(sst)Array.prototype.forEach.call(dom(sst).getElementsByTagName('si'),function(si){ss.push(Array.prototype.map.call(si.getElementsByTagName('t'),function(t){return t.textContent;}).join(''));});
+  var path='xl/worksheets/sheet1.xml',wb=await z.get('xl/workbook.xml'),rels=await z.get('xl/_rels/workbook.xml.rels');
+  if(wb&&rels){var sh=dom(wb).getElementsByTagName('sheet')[0];if(sh){var rid=sh.getAttribute('r:id');Array.prototype.forEach.call(dom(rels).getElementsByTagName('Relationship'),function(r){if(r.getAttribute('Id')===rid){var t=r.getAttribute('Target').replace(/^\//,'');path=t.indexOf('xl/')===0?t:'xl/'+t;}});}}
+  var sx=await z.get(path);if(!sx)throw new Error('Planilha não encontrada no arquivo');
+  var rows=[];Array.prototype.forEach.call(dom(sx).getElementsByTagName('c'),function(c){var ref=c.getAttribute('r')||'',m=ref.match(/^([A-Z]+)(\d+)$/);if(!m)return;var ci=0;for(var q=0;q<m[1].length;q++)ci=ci*26+m[1].charCodeAt(q)-64;ci--;var ri=+m[2]-1,t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],val='';
+    if(t==='s')val=v?ss[+v.textContent]||'':'';else if(t==='inlineStr')val=Array.prototype.map.call(c.getElementsByTagName('t'),function(x){return x.textContent;}).join('');else val=v?v.textContent:'';
+    (rows[ri]||(rows[ri]=[]))[ci]=val;});
+  var w=0;rows.forEach(function(r){if(r&&r.length>w)w=r.length;});
+  return rows.filter(function(r){return r;}).map(function(r){var o=[];for(var i=0;i<w;i++)o.push(r[i]==null?'':String(r[i]));return o;});}
+
+/* ================= importação ================= */
+var IM={headers:[],rows:[],name:'',map:{},st:{}};
+var IFIELDS=[['s','Status *',/status|situacao|resultado/],['id','Código do pacote (opcional)',/codigo|^cod\b|^id\b|awb|tracking|rastre|waybill|encomenda|pedido|pacote/],['d','Data',/^data|date|^dia$/],['t','Transportadora',/transportadora|carrier|marca|cliente|operacao|empresa/],['r','Rota / Zona',/rota|zona|route|regiao|setor/],['e','Entregador',/entregador|motorista|driver|courier|rider|agente/],['b','Bairro',/bairro|neighborhood|district/],['ad','Endereço (rua e número)',/endereco|logradouro|rua|address/],['cp','CEP',/cep|postal|zip/],['mo','Motivo do insucesso',/motivo|razao|reason|ocorrencia|causa/],['la','Latitude',/^lat/],['lo','Longitude',/^lon|^lng|^long/]];
+function guessSt(v){var n=norm(v);if(/devol|retorn|return/.test(n))return 'D';if(/pend|em rota|aguard|saiu|out for|transito|separ|^rota/.test(n)&&!/insucesso|nao/.test(n))return 'P';if(/entreg|deliver|conclu|sucesso/.test(n)&&!/nao|insucesso|falha|fail|tentativa/.test(n))return 'E';return 'I';}
+async function loadFile(file){try{if(file.size>30*1024*1024)throw new Error('arquivo maior que 30 MB; divida em partes');var buf=await file.arrayBuffer(),rows=/\.xlsx$/i.test(file.name)?await readXlsx(buf):parseCSV(decodeBuf(buf));
+    if(rows.length<2){$('impMsg').textContent='O arquivo está vazio ou não parece uma planilha.';return;}
+    IM.name=file.name;IM.headers=rows[0].map(function(h){return String(h).trim();});IM.rows=rows.slice(1);
+    $('impMsg').textContent='Arquivo '+file.name+': '+IM.rows.length+' linhas, '+IM.headers.length+' colunas.';buildImpUI();}catch(e){$('impMsg').textContent='Não consegui ler o arquivo: '+e.message;}}
+function sig(){return 'map:'+IM.headers.map(norm).join('|');}
+async function buildImpUI(){$('impCard').classList.remove('hidden');var box=$('impFields');box.innerHTML='';var used={},saved=null;
+  try{saved=(await dbAll('settings')).filter(function(x){return x.id===sig();})[0];}catch(e){}
+  IFIELDS.forEach(function(f){var opts='<option value="">— não usar —</option>'+IM.headers.map(function(h,i){return '<option value="'+i+'">'+esc(h)+'</option>';}).join('');
+    var w=document.createElement('label');w.className='f';w.innerHTML='<span>'+f[1]+'</span><select id="f_'+f[0]+'">'+opts+'</select>';box.appendChild(w);
+    var g=-1;if(saved&&saved.map&&saved.map[f[0]]!=null)g=saved.map[f[0]];else for(var i=0;i<IM.headers.length;i++){if(!used[i]&&f[2].test(norm(IM.headers[i]))){g=i;break;}}
+    if(g>=0)used[g]=true;$('f_'+f[0]).value=g>=0?String(g):'';$('f_'+f[0]).addEventListener('change',function(){readIM();buildStatusUI(null);});});
+  readIM();buildStatusUI(saved&&saved.st);if(!$('impDate').value)$('impDate').value=ymd(new Date());}
+function readIM(){IM.map={};IFIELDS.forEach(function(f){var v=$('f_'+f[0]).value;IM.map[f[0]]=v===''?null:+v;});}
+function buildStatusUI(saved){var box=$('impStatus');box.innerHTML='';IM.st={};if(IM.map.s==null){box.innerHTML='<p class="note">Escolha a coluna de Status.</p>';return;}
+  var cnt={},ord=[];IM.rows.forEach(function(r){var v=String(r[IM.map.s]==null?'':r[IM.map.s]).trim()||'(vazio)';if(!(v in cnt)){cnt[v]=0;ord.push(v);}cnt[v]++;});ord.sort(function(a,b){return cnt[b]-cnt[a];});
+  ord.slice(0,40).forEach(function(v,ix){IM.st[v]=(saved&&saved[v])||guessSt(v);var l=document.createElement('label');l.className='f';l.innerHTML='<span>'+esc(v)+' ('+cnt[v]+')</span><select data-v="'+ix+'"><option value="E">Entregue</option><option value="I">Insucesso</option><option value="D">Devolvido</option><option value="P">Pendente / em rota</option></select>';l.querySelector('select').value=IM.st[v];l.querySelector('select').addEventListener('change',function(e){IM.st[v]=e.target.value;});box.appendChild(l);});}
+function inRegion(la,lo){return hav(la,lo,SET.lat,SET.lon)<=SET.raio;}
+/* pacote sem código: reconhecido por data, transportadora e endereço/CEP (sem eles, também pelo nome do arquivo) */
+function digital(p,arquivo){var n=function(v){return norm(v||'').replace(/\s+/g,' ').trim();},a=n(p.ad),c=String(p.cp||'').replace(/\D/g,'');
+  return JSON.stringify(a||c?[p.d,p.t,a,c,n(p.b)]:[p.d,p.t,n(p.r),n(p.e),n(p.b),n(arquivo)]);}
+function semCodigo(){var nomes=new Map(),m=new Map();IMPORTS.forEach(function(i){nomes.set(i.id,i.name);});
+  P.filter(function(p){return !p.demo&&/^i\d+#\d+$/.test(p.id);}).sort(function(a,b){var x=a.id.slice(1).split('#'),y=b.id.slice(1).split('#');return x[0]-y[0]||x[1]-y[1];})
+   .forEach(function(p){var k=digital(p,nomes.get(p.imp));if(!m.has(k))m.set(k,[]);m.get(k).push(p.id);});return m;}
+async function doImport(){readIM();if(IM.map.s==null){toast('Escolha a coluna de Status.');return;}
+  if(P.some(function(p){return p.demo;})&&!confirm('Há dados FICTÍCIOS de demonstração carregados. Eles vão se misturar ao arquivo nos indicadores. O melhor é cancelar e apagar a demonstração antes. Importar mesmo assim?'))return;
+  var defD=$('impDate').value,defT=$('impCarrier').value.trim(),imp={id:'i'+Date.now(),name:IM.name,at:new Date().toISOString(),linhas:IM.rows.length,novos:0,atual:0,semData:0},ex=new Map();P.forEach(function(p){ex.set(p.id,p);});var out=[],antigos=semCodigo();
+  IM.rows.forEach(function(r,ix){var g=function(k){return IM.map[k]==null?'':String(r[IM.map[k]]==null?'':r[IM.map[k]]).trim();};
+    if(r.every(function(c){return String(c).trim()==='';}))return;
+    var d=parseDate(g('d'))||(IM.map.d==null?defD:'');if(!d){imp.semData++;return;}
+    var t=canonT(g('t')||defT)||'(sem transportadora)',sid=g('id'),stv=g('s')||'(vazio)';
+    var p={id:sid?t+'|'+sid:'',d:d,m:d.slice(0,7),y:d.slice(0,4),t:t,r:g('r'),e:g('e'),b:g('b'),s:IM.st[stv]||guessSt(stv),so:g('s'),mo:g('mo'),ad:g('ad'),cp:g('cp'),imp:imp.id,gs:''};
+    var la=parseFloat(g('la').replace(',','.')),lo=parseFloat(g('lo').replace(',','.'));
+    if(!sid){var fila=antigos.get(digital(p,imp.name));p.id=fila&&fila.length?fila.shift():imp.id+'#'+ix;}
+    var id=p.id,old=ex.get(id);
+    if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180&&(la||lo)){p.la=la;p.lo=lo;p.gs=inRegion(la,lo)?'ok':'revisar';p.gsrc='arquivo';}
+    else if(old){['la','lo','gs','gc','gsrc','gd','gcand'].forEach(function(k){if(old[k]!==undefined)p[k]=old[k];});}
+    if(old){imp.atual++;if(old.demo)delete p.demo;}else imp.novos++;
+    out.push(p);ex.set(id,p);});
+  if(!out.length){toast('Nenhuma linha válida (confira a coluna de data).');return;}
+  await dbBulk('pacotes',out);await dbPut('imports',imp);IMPORTS.push(imp);
+  await dbPut('settings',{id:sig(),map:IM.map,st:IM.st});
+  P=Array.from(ex.values());dirty();refreshFilters();
+  $('impCard').classList.add('hidden');$('impMsg').textContent='Importado: '+imp.novos+' novos, '+imp.atual+' atualizados'+(imp.semData?', '+imp.semData+' ignorados (sem data válida)':'')+'.';toast('Importação concluída.');render();}
+function renderImpList(){var el=$('impList');if(!IMPORTS.length){el.innerHTML='<p class="note">Nenhuma importação ainda.</p>';return;}
+  el.innerHTML='<table><thead><tr><th>Arquivo</th><th>Quando</th><th class="n">Linhas</th><th class="n">Novos</th><th class="n">Atualizados</th><th aria-label="Ações"></th></tr></thead><tbody>'+IMPORTS.slice().sort(function(a,b){return a.at<b.at?1:-1;}).map(function(i){return '<tr><td>'+esc(i.name)+'</td><td>'+esc(new Date(i.at).toLocaleString('pt-BR'))+'</td><td class="n">'+i.linhas+'</td><td class="n">'+i.novos+'</td><td class="n">'+(i.atual||0)+'</td><td><button class="sec sm" data-delimp="'+esc(i.id)+'" type="button">Excluir esta importação</button></td></tr>';}).join('')+'</tbody></table>';}
+async function delImport(id){if(!confirm('Excluir os pacotes desta importação? Pacotes que ela atualizou também serão apagados, mesmo que tenham vindo de um arquivo anterior.'))return;var ids=P.filter(function(p){return p.imp===id;}).map(function(p){return p.id;});await dbBulkDel('pacotes',ids);await dbDel('imports',id);P=P.filter(function(p){return p.imp!==id;});IMPORTS=IMPORTS.filter(function(i){return i.id!==id;});dirty();refreshFilters();render();toast(ids.length+' pacotes removidos.');}
+
+/* ================= filtros globais ================= */
+function refreshFilters(){var oth=P.some(function(p){return CARRIERS.indexOf(p.t)<0;}),sel=$('fT'),prev=FL.t;
+  sel.innerHTML='<option value="__all">Todas</option>'+CARRIERS.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('')+(oth?'<option value="__other">Outras (nome não reconhecido)</option>':'');
+  if(prev!=='__all'&&prev!=='__other'&&CARRIERS.indexOf(prev)<0)prev='__all';if(prev==='__other'&&!oth)prev='__all';sel.value=prev;FL.t=prev;
+  $('demoBanner').classList.toggle('hidden',!P.some(function(p){return p.demo;}));}
+function applyPeriod(){var v=$('fP').value,t=new Date(),f='',e='';
+  if(v==='mes'){f=ymd(new Date(t.getFullYear(),t.getMonth(),1));e=ymd(t);}
+  else if(v==='mesant'){f=ymd(new Date(t.getFullYear(),t.getMonth()-1,1));e=ymd(new Date(t.getFullYear(),t.getMonth(),0));}
+  else if(v==='30d'){f=ymd(new Date(t.getTime()-29*864e5));e=ymd(t);}
+  else if(v==='ano'){f=t.getFullYear()+'-01-01';e=ymd(t);}
+  else if(v==='cust'){f=$('fFrom').value;e=$('fTo').value;}
+  if(v!=='cust'){$('fFrom').value=f;$('fTo').value=e;}FL.from=f;FL.to=e;}
+
+/* ================= qualidade de endereço ================= */
+function akey(p){return norm(p.ad).replace(/\b(n|no|numero|nº|n°)\b\.?/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+'|'+norm(p.b)+'|'+norm(SET.cidade);}
+function geoStats(rows){var o={com:0,loc:0,val:0,rev:0,sem:0,inc:0,dup:0},seen=new Map();
+  rows.forEach(function(p){if(!p.ad)return;o.com++;if(p.la!=null)o.loc++;if(p.gs==='ok'||p.gs==='conf'||p.gs==='man')o.val++;if(p.gs==='revisar'||p.gs==='nao')o.rev++;if(!p.gs&&p.la==null)o.sem++;
+    if(!/\d/.test(p.ad)||!p.b)o.inc++;var k=p.d+'|'+akey(p);seen.set(k,(seen.get(k)||0)+1);});
+  seen.forEach(function(n){if(n>1)o.dup+=n;});return o;}
+
+/* ================= INÍCIO ================= */
+function kpi(l,v,s){return '<div class="kpi"><span>'+l+'</span><b>'+v+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>';}
+function rPorT(){var base=RP(),h='<table><thead><tr><th>Transportadora</th><th class="n">Pacotes</th><th class="n">Entregues</th><th class="n">Insucessos</th><th class="n">Devolvidos</th><th class="n">Pendentes / em rota</th><th>Conclusão</th><th>Principais motivos de insucesso</th></tr></thead><tbody>';
+  CARRIERS.concat(base.some(function(p){return CARRIERS.indexOf(p.t)<0;})?['__other']:[]).forEach(function(t){var rows=base.filter(function(p){return t==='__other'?CARRIERS.indexOf(p.t)<0:p.t===t;}),A=agg(rows,function(){return 'x';})[0]||{e:0,i:0,d:0,p:0,fin:0,all:0,rate:0},mm=motivos(rows);
+    h+='<tr data-t="'+esc(t)+'" style="cursor:pointer'+(FL.t===t?';background:#e8eefc':'')+'"><td><b>'+(t==='__other'?'Outras':esc(t))+'</b></td><td class="n">'+fmtN(A.all)+'</td><td class="n">'+fmtN(A.e)+'</td><td class="n">'+fmtN(A.i)+'</td><td class="n">'+fmtN(A.d)+'</td><td class="n">'+fmtN(A.p)+'</td><td>'+(A.fin?barCell(A.rate):'—')+'</td><td>'+(mm.length?mm.slice(0,3).map(function(o){return esc(o.k)+' ('+pct(o.n/mm.tot)+')';}).join('; '):'—')+'</td></tr>';});
+  var el=$('tPorT');el.innerHTML=h+'</tbody></table>';Array.prototype.forEach.call(el.querySelectorAll('tr[data-t]'),function(tr){tr.addEventListener('click',function(){var v=tr.getAttribute('data-t');FL.t=FL.t===v?'__all':v;$('fT').value=FL.t;dirty();render();});});}
+function rInicio(){var rows=R();rPorT();$('emptyCard').classList.toggle('hidden',P.length>0);
+  var A=agg(rows,function(){return 'x';})[0]||{e:0,i:0,d:0,p:0,fin:0,all:0,rate:0},g=geoStats(rows);
+  $('kIni').innerHTML=kpi('Pacotes no período',fmtN(A.all))+kpi('Conclusão',A.fin?pct(A.rate):'—',A.fin?'<span class="b '+cls(A.rate)+'">'+LAB[cls(A.rate)]+'</span>':'')+kpi('Entregues',fmtN(A.e))+kpi('Insucessos',fmtN(A.i))+kpi('Devolvidos',fmtN(A.d))+kpi('Pendentes / em rota',fmtN(A.p))+kpi('Endereços localizados',g.com?pct(g.loc/g.com):'—',g.com?fmtN(g.rev)+' para revisar':'')+kpi('Endereços validados',g.com?pct(g.val/g.com):'—');
+  var al=[];if(!rows.length){al.push('Sem dados no período escolhido.');}else{
+    var rr=agg(rows,function(p){return p.r;}).filter(function(o){return o.fin>=SET.minVol;}).sort(function(a,b){return a.rate-b.rate;}),crit=rr.filter(function(o){return cls(o.rate)==='red';});
+    if(rr.length)al.push('Rota/zona mais crítica: <b>'+esc(rr[0].k)+'</b> ('+pct(rr[0].rate)+' de conclusão). '+crit.length+' de '+rr.length+' rotas na faixa crítica.');
+    var bb=agg(rows,function(p){return p.b;}).filter(function(o){return o.fin>=SET.minVol;}).sort(function(a,b){return a.rate-b.rate;});if(bb.length)al.push('Bairro com pior conclusão: <b>'+esc(bb[0].k)+'</b> ('+pct(bb[0].rate)+').');
+    var mm=motivos(rows);if(mm.length)al.push('Principal motivo de não entrega: <b>'+esc(mm[0].k)+'</b> ('+pct(mm[0].n/mm.tot)+' dos casos).');
+    var cap=capCompute(rows),so=cap.filter(function(c){return c.flag==='sobre';});if(so.length)al.push(so.length+' entregador(es) com sinal de sobrecarga nos dias acima da carga de referência (veja Capacidade). Isso indica carga, não culpa do entregador.');
+    if(g.rev)al.push(fmtN(g.rev)+' endereço(s) aguardam revisão de localização (aba Mapa).');if(g.inc)al.push(fmtN(g.inc)+' endereço(s) incompletos (sem número ou bairro).');
+    var ms=agg(rows,function(p){return p.m;}).filter(function(o){return o.fin>0;}).sort(function(a,b){return a.k<b.k?-1:1;});
+    if(ms.length>1){var a=ms[ms.length-1],b=ms[ms.length-2],dd=(a.rate-b.rate)*100;al.push('Conclusão em '+mlabel(a.k)+': <b>'+pct(a.rate)+'</b> ('+(dd>=0?'+':'')+dd.toFixed(1).replace('.',',')+' p.p. vs '+mlabel(b.k)+(a.k===ms[ms.length-1].k&&ms.length&&a.fin<b.fin*0.5?'; mês possivelmente incompleto':'')+').');}}
+  $('alerts').innerHTML=al.map(function(t){return '<li>'+t+'</li>';}).join('');}
+function motivos(rows){var m={},tot=0;rows.forEach(function(p){if(p.s!=='I'&&p.s!=='D')return;tot++;var k=p.mo||p.so||'(sem motivo)';m[k]=(m[k]||0)+1;});var l=Object.keys(m).map(function(k){return {k:k,n:m[k]};}).sort(function(a,b){return b.n-a.n;});l.tot=tot;return l;}
+
+/* ================= ANÁLISE ================= */
+var LASTR={};
+function rank(el,list,key,opt){opt=opt||{};var mv=opt.all?1:SET.minVol,main=list.filter(function(o){return o.fin>=mv;}).sort(function(a,b){return a.rate-b.rate||b.fin-a.fin;});LASTR[key]=main;
+  if(!main.length){el.innerHTML='<p class="note">Nenhum item com pelo menos '+mv+' pacotes finalizados no período.</p>';return;}
+  var h='<table><thead><tr><th>Item</th><th class="n">Finalizados</th><th class="n">Entregues</th><th class="n">Insucessos</th><th class="n">Devolvidos</th><th>Conclusão</th><th>Situação</th></tr></thead><tbody>';
+  main.slice(0,40).forEach(function(o){h+='<tr><td>'+esc(o.k)+'</td><td class="n">'+fmtN(o.fin)+'</td><td class="n">'+fmtN(o.e)+'</td><td class="n">'+fmtN(o.i)+'</td><td class="n">'+fmtN(o.d)+'</td><td>'+barCell(o.rate)+'</td><td>'+badge(o.rate,o.fin)+'</td></tr>';});
+  h+='</tbody></table>';var n=[];if(main.length>40)n.push('Mostrando os 40 piores de '+main.length+'.');var hid=list.length-main.length;if(hid>0)n.push(hid+' item(ns) abaixo do volume mínimo ficaram fora.');if(n.length)h+='<p class="note">'+n.join(' ')+'</p>';el.innerHTML=h;}
+function rAnalise(){['minVol','yel','red'].forEach(function(k){$('a_'+k).value=SET[k];});var rows=R();
+  rank($('aT'),agg(rows,function(p){return p.t;}),'aT',{all:true});rank($('aR'),agg(rows,function(p){return p.r||'(sem rota)';}),'aR');rank($('aB'),agg(rows,function(p){return p.b||'(sem bairro)';}),'aB');rank($('aE'),agg(rows,function(p){return p.e||'(sem entregador)';}),'aE');
+  var mm=motivos(rows);$('aM').innerHTML=mm.length?'<table><thead><tr><th>Motivo (ou status, se não houver motivo)</th><th class="n">Pacotes</th><th>% dos não entregues</th></tr></thead><tbody>'+mm.slice(0,15).map(function(o){var q=o.n/mm.tot;return '<tr><td>'+esc(o.k)+'</td><td class="n">'+fmtN(o.n)+'</td><td><span class="bar"><span class="amber" style="width:'+Math.round(q*100)+'%"></span></span><b>'+pct(q)+'</b></td></tr>';}).join('')+'</tbody></table><p class="note">Motivos externos (destinatário ausente, endereço, acesso, trânsito) não são falha do entregador.</p>':'<p class="note">Sem insucessos no período.</p>';}
+function exportRank(key){var l=LASTR[key]||[];if(!l.length)return;dl('ranking-'+key+'.csv',[['Item','Finalizados','Entregues','Insucessos','Devolvidos','Conclusao_%']].concat(l.map(function(o){return [o.k,o.fin,o.e,o.i,o.d,+(o.rate*100).toFixed(1)];})));}
+
+/* ================= MENSAL E ANUAL ================= */
+var PSEL=null;
+function periodData(){var mode=$('pMode').value,key=mode==='anual'?function(p){return p.y;}:function(p){return p.m;},rows=R(),buckets=new Map();
+  rows.forEach(function(p){var k=key(p);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(p);});
+  var L=agg(rows,key).sort(function(a,b){return a.k<b.k?-1:1;});L.forEach(function(o){o.rows=buckets.get(o.k);var r=agg(o.rows,function(p){return p.r;}).filter(function(x){return x.fin>=Math.max(5,SET.minVol/2);}).sort(function(a,b){return a.rate-b.rate;});o.worst=r[0]||null;});return L;}
+function chart(data,meta){var W=920,H=320,Lm=56,Rm=48,T=16,B=54,iw=W-Lm-Rm,ih=H-T-B,n=data.length;if(!n)return '<p class="note">Sem dados no período.</p>';
+  var mx=Math.max.apply(null,data.map(function(d){return d.fin;}).concat([1])),bw=Math.min(64,iw/n*0.6),X=function(i){return Lm+iw*(i+0.5)/n;},Yb=function(v){return T+ih-ih*v/mx;},Yr=function(v){return T+ih-ih*v/100;};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pacotes finalizados por período (barras) e percentual de conclusão (linha)" style="width:100%;height:auto;max-width:960px">';
+  for(var g=0;g<=4;g++){var y=T+ih*g/4;s+='<line x1="'+Lm+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="#D9D4C7"/><text x="'+(Lm-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#4A5866">'+fmtN(Math.round(mx*(1-g/4)))+'</text><text x="'+(W-Rm+8)+'" y="'+(y+4)+'" font-size="12" fill="#4A5866">'+Math.round(100*(1-g/4))+'%</text>';}
+  data.forEach(function(d,i){s+='<rect x="'+(X(i)-bw/2)+'" y="'+Yb(d.fin)+'" width="'+bw+'" height="'+(T+ih-Yb(d.fin))+'" fill="#9DB6E8"/>';});
+  s+='<polyline fill="none" stroke="#17714A" stroke-width="3" points="'+data.map(function(d,i){return X(i)+','+Yr(d.rate*100);}).join(' ')+'"/>';
+  data.forEach(function(d,i){s+='<circle cx="'+X(i)+'" cy="'+Yr(d.rate*100)+'" r="4.5" fill="#17714A"/>';});
+  if(meta>0&&meta<=100)s+='<line x1="'+Lm+'" x2="'+(W-Rm)+'" y1="'+Yr(meta)+'" y2="'+Yr(meta)+'" stroke="#B3261E" stroke-width="2" stroke-dasharray="7 5"/><text x="'+(Lm+6)+'" y="'+(Yr(meta)-6)+'" font-size="12" fill="#B3261E">meta '+meta+'%</text>';
+  var st=Math.ceil(n/14);data.forEach(function(d,i){if(i%st===0)s+='<text x="'+X(i)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="12" fill="#11222E">'+esc(mlabel(d.k))+'</text>';});
+  return s+'</svg>';}
+function rPeriodos(){$('pMeta').value=SET.meta;var L=periodData();$('pChart').innerHTML=chart(L,SET.meta);
+  if(!L.length){$('pTab').innerHTML='<p class="note">Sem dados.</p>';$('pDet').classList.add('hidden');return;}
+  var h='<table><thead><tr><th>Período</th><th class="n">Pacotes</th><th class="n">Finalizados</th><th class="n">Entregues</th><th class="n">Insucessos</th><th class="n">Devolvidos</th><th>Conclusão</th><th class="n">Variação</th><th>Pior rota</th></tr></thead><tbody>';
+  L.forEach(function(o,i){var dd=i?(o.rate-L[i-1].rate)*100:null;h+='<tr class="clk" data-pk="'+esc(o.k)+'"><td><b>'+esc(mlabel(o.k))+'</b></td><td class="n">'+fmtN(o.all)+'</td><td class="n">'+fmtN(o.fin)+'</td><td class="n">'+fmtN(o.e)+'</td><td class="n">'+fmtN(o.i)+'</td><td class="n">'+fmtN(o.d)+'</td><td>'+barCell(o.rate)+'</td><td class="n">'+(dd==null?'—':(dd>=0?'+':'')+dd.toFixed(1).replace('.',',')+' p.p.')+'</td><td>'+(o.worst?esc(o.worst.k)+' ('+pct(o.worst.rate)+')':'—')+'</td></tr>';});
+  $('pTab').innerHTML=h+'</tbody></table>';if(PSEL&&L.some(function(o){return o.k===PSEL;}))pDetail(PSEL);else $('pDet').classList.add('hidden');}
+function pDetail(k){PSEL=k;var o=periodData().filter(function(x){return x.k===k;})[0];if(!o)return;var el=$('pDet');el.classList.remove('hidden');
+  var t=agg(o.rows,function(p){return p.t;}).sort(function(a,b){return b.fin-a.fin;}),r=agg(o.rows,function(p){return p.r||'(sem rota)';}).filter(function(x){return x.fin>=Math.max(5,SET.minVol/2);}).sort(function(a,b){return a.rate-b.rate;}).slice(0,5),b=agg(o.rows,function(p){return p.b||'(sem bairro)';}).filter(function(x){return x.fin>=Math.max(5,SET.minVol/2);}).sort(function(a,b){return a.rate-b.rate;}).slice(0,5),m=motivos(o.rows).slice(0,5);
+  var tb=function(L,hd){return '<table><thead><tr><th>'+hd+'</th><th class="n">Finalizados</th><th>Conclusão</th></tr></thead><tbody>'+L.map(function(x){return '<tr><td>'+esc(x.k)+'</td><td class="n">'+fmtN(x.fin)+'</td><td>'+barCell(x.rate)+'</td></tr>';}).join('')+'</tbody></table>';};
+  el.innerHTML='<h2>Detalhe de '+esc(mlabel(k))+'</h2><div class="cols"><div><h3>Por transportadora</h3>'+tb(t,'Transportadora')+'<h3>5 piores rotas</h3>'+tb(r,'Rota / zona')+'<h3>5 piores bairros</h3>'+tb(b,'Bairro')+'</div><div><h3>Principais motivos</h3><table><tbody>'+m.map(function(x){return '<tr><td>'+esc(x.k)+'</td><td class="n">'+fmtN(x.n)+'</td></tr>';}).join('')+'</tbody></table></div></div>';}
+function exportPeriodos(){var L=periodData();dl('relatorio-'+$('pMode').value+'.csv',[['Periodo','Pacotes','Finalizados','Entregues','Insucessos','Devolvidos','Conclusao_%','Pior_rota','Pior_rota_%']].concat(L.map(function(o){return [mlabel(o.k),o.all,o.fin,o.e,o.i,o.d,+(o.rate*100).toFixed(1),o.worst?o.worst.k:'',o.worst?+(o.worst.rate*100).toFixed(1):''];})));}
+
+/* ================= CAPACIDADE ================= */
+function capCompute(rows,meta,F,minDias){meta=meta==null?SET.meta:meta;F=F==null?SET.F:F;minDias=minDias==null?SET.minDias:minDias;var byD=new Map();
+  rows.forEach(function(p){if(!p.e)return;var m=byD.get(p.e);if(!m){m=new Map();byD.set(p.e,m);}var k=p.d,x=m.get(k);if(!x){x={d:k,all:0,e:0,fin:0,pts:[]};m.set(k,x);}x.all++;if(p.s!=='P'){x.fin++;if(p.s==='E')x.e++;}if(p.la!=null)x.pts.push([p.la,p.lo]);});
+  var out=[];byD.forEach(function(m,name){var days=Array.from(m.values()).filter(function(x){return x.fin>0;}),good=days.filter(function(x){return x.e/x.fin*100>=meta;}),ref=good.length>=3?median(good.map(function(x){return x.all;})):null;
+    var sE=0,sF=0,aE=0,aF=0,bE=0,bF=0,na=0,tot=0,dispS=0,dispN=0;days.forEach(function(x){sE+=x.e;sF+=x.fin;tot+=x.all;if(ref!=null){if(x.all>ref){aE+=x.e;aF+=x.fin;na++;}else{bE+=x.e;bF+=x.fin;}}
+      if(x.pts.length>=3){var cl=0,co=0;x.pts.forEach(function(q){cl+=q[0];co+=q[1];});cl/=x.pts.length;co/=x.pts.length;var s=0;x.pts.forEach(function(q){s+=hav(cl,co,q[0],q[1]);});dispS+=s/x.pts.length;dispN++;}});
+    var o={k:name,dias:days.length,media:days.length?tot/days.length:0,rate:sF?sE/sF:0,ref:ref,rec:ref!=null?Math.round(ref*F):null,nAcima:na,rAcima:aF?aE/aF:null,rAte:bF?bE/bF:null,disp:dispN?dispS/dispN:null,flag:'ok'};
+    if(days.length<minDias)o.flag='pouco';else if(ref==null)o.flag='semref';else if(na>=3&&o.rAcima!=null&&o.rAte!=null&&o.rAcima<o.rAte-0.05)o.flag='sobre';out.push(o);});
+  return out.sort(function(a,b){return a.rate-b.rate;});}
+var FLAGT={ok:'<span class="b ok">Dentro da referência</span>',pouco:'<span class="b gray">Poucos dias</span>',semref:'<span class="b amber">Nenhum bom dia na meta</span>',sobre:'<span class="b red">Sobrecarga provável</span>'};
+var LASTC=[];
+function rCapacidade(){$('c_meta').value=SET.meta;$('c_F').value=SET.F;$('c_dias').value=SET.minDias;var L=capCompute(R());LASTC=L;
+  if(!L.length){$('cTab').innerHTML='<p class="note">Sem dados de entregadores no período. A coluna Entregador precisa ter sido importada.</p>';return;}
+  var f=function(x,d){return x==null?'—':x.toFixed(d).replace('.',',');};
+  $('cTab').innerHTML='<table><thead><tr><th>Entregador</th><th class="n">Dias</th><th class="n">Média pac./dia</th><th>Conclusão</th><th class="n">Referência</th><th class="n">Recomendada</th><th class="n">Dias acima</th><th class="n">Conclusão acima / até a ref.</th><th class="n">Dispersão (km)</th><th>Leitura</th></tr></thead><tbody>'+L.map(function(o){return '<tr><td>'+esc(o.k)+'</td><td class="n">'+o.dias+'</td><td class="n">'+f(o.media,1)+'</td><td>'+barCell(o.rate)+'</td><td class="n">'+f(o.ref,0)+'</td><td class="n"><b>'+(o.rec==null?'—':o.rec)+'</b></td><td class="n">'+o.nAcima+'</td><td class="n">'+(o.rAcima==null?'—':pct(o.rAcima))+' / '+(o.rAte==null?'—':pct(o.rAte))+'</td><td class="n">'+f(o.disp,1)+'</td><td>'+FLAGT[o.flag]+'</td></tr>';}).join('')+'</tbody></table>';}
+
+/* ================= DISTRIBUIÇÃO ================= */
+var DS={plan:[],drivers:[]};
+function rDistrib(){var base=P.filter(tOK),dates=Array.from(new Set(base.filter(function(p){return p.s==='P';}).map(function(p){return p.d;}))).sort().reverse();
+  var sel=$('dsDate'),prev=sel.value;sel.innerHTML='<option value="">(nenhuma)</option>'+dates.map(function(d){return '<option>'+esc(d)+'</option>';}).join('');if(dates.indexOf(prev)>=0)sel.value=prev;else if(dates.length)sel.value=dates[0];
+  var maxD=base.reduce(function(m,p){return p.d>m?p.d:m;},''),from=maxD?ymd(new Date(new Date(maxD+'T12:00:00').getTime()-29*864e5)):'',recent=base.filter(function(p){return p.e&&p.d>=from&&p.s!=='P';}),cap=capCompute(base),cm={};cap.forEach(function(c){cm[c.k]=c;});
+  var drv=agg(recent,function(p){return p.e;}).sort(function(a,b){return a.k<b.k?-1:1;});
+  if(!drv.length){$('dsDrv').innerHTML='<p class="note">Sem entregadores no histórico recente.</p>';return;}
+  $('dsDrv').innerHTML='<table><thead><tr><th>Usar</th><th>Entregador</th><th>Capacidade (pacotes)</th><th>Base da sugestão</th></tr></thead><tbody>'+drv.map(function(o,i){var c=cm[o.k],days=new Set(recent.filter(function(p){return p.e===o.k;}).map(function(p){return p.d;})).size,avg=Math.round(o.all/Math.max(1,days)),v=c&&c.rec!=null?c.rec:avg,src=c&&c.rec!=null?'Recomendada (histórico)':'Média dos últimos 30 dias';return '<tr><td><input type="checkbox" data-dd="'+i+'" checked aria-label="Usar '+esc(o.k)+'"></td><td>'+esc(o.k)+'</td><td><input type="number" min="0" value="'+v+'" data-dc="'+i+'" aria-label="Capacidade de '+esc(o.k)+'" style="width:90px"></td><td class="note">'+src+'</td></tr>';}).join('')+'</tbody></table>';DS.drivers=drv.map(function(o){return o.k;});}
+function allocate(groups,drivers,aff){var rem={},out=[];drivers.forEach(function(d){rem[d.name]=d.cap;});
+  groups.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(g){var left=g.n,cand=drivers.filter(function(d){return rem[d.name]>0;}).sort(function(a,b){return ((aff[b.name]||{})[g.z]||0)-((aff[a.name]||{})[g.z]||0)||rem[b.name]-rem[a.name];});
+    for(var i=0;i<cand.length&&left>0;i++){var q=Math.min(left,rem[cand[i].name]);if(q>0){out.push({z:g.z,d:cand[i].name,n:q});rem[cand[i].name]-=q;left-=q;}}
+    if(left>0)out.push({z:g.z,d:'(sem capacidade)',n:left});});return out;}
+function dsGo(){var base=P.filter(tOK),gm=Object.create(null),date=$('dsDate').value;
+  if(date)base.filter(function(p){return p.s==='P'&&p.d===date;}).forEach(function(p){var z=p.r||p.b||'(sem zona)';gm[z]=(gm[z]||0)+1;});
+  $('dsManual').value.split(/\r?\n/).forEach(function(l){var m=l.split(';');if(m.length>=2&&+m[1]>0){var z=m[0].trim()||'(sem zona)';gm[z]=(gm[z]||0)+(+m[1]);}});
+  var groups=Object.keys(gm).map(function(z){return {z:z,n:gm[z]};});if(!groups.length){toast('Não há pacotes pendentes: escolha uma data ou digite zona;quantidade.');return;}
+  var drv=[];Array.prototype.forEach.call(document.querySelectorAll('[data-dd]'),function(c){if(c.checked){var i=+c.getAttribute('data-dd'),cap=+document.querySelector('[data-dc="'+i+'"]').value||0;drv.push({name:DS.drivers[i],cap:cap});}});
+  if($('dsCor').checked)drv.push({name:'Coringa',cap:+$('dsCorCap').value||0});
+  if(!drv.length){toast('Marque ao menos um entregador.');return;}
+  var aff=Object.create(null);base.forEach(function(p){if(!p.e||p.s==='P')return;var z=p.r||p.b||'(sem zona)';(aff[p.e]||(aff[p.e]=Object.create(null)))[z]=(aff[p.e][z]||0)+1;});
+  DS.plan=allocate(groups,drv,aff);DS.caps={};drv.forEach(function(d){DS.caps[d.name]=d.cap;});DS.names=drv.map(function(d){return d.name;});$('dsRes').classList.remove('hidden');dsRender();}
+function dsRender(){var names=DS.names.concat(['(sem capacidade)']);
+  $('dsPlan').innerHTML='<table><thead><tr><th>Zona / grupo</th><th class="n">Pacotes</th><th>Entregador</th></tr></thead><tbody>'+DS.plan.map(function(r,i){return '<tr><td>'+esc(r.z)+'</td><td class="n">'+r.n+'</td><td><select data-pi="'+i+'" aria-label="Entregador de '+esc(r.z)+'">'+names.map(function(n){return '<option'+(n===r.d?' selected':'')+'>'+esc(n)+'</option>';}).join('')+'</select></td></tr>';}).join('')+'</tbody></table>';
+  var sum={};DS.names.forEach(function(n){sum[n]=0;});var un=0;DS.plan.forEach(function(r){if(r.d==='(sem capacidade)')un+=r.n;else sum[r.d]=(sum[r.d]||0)+r.n;});
+  $('dsSum').innerHTML='<table><thead><tr><th>Entregador</th><th class="n">Pacotes</th><th class="n">Capacidade</th><th>Uso</th></tr></thead><tbody>'+DS.names.map(function(n){var u=DS.caps[n]?sum[n]/DS.caps[n]:0,c=u>1?'red':u>0.9?'amber':'ok';return '<tr><td>'+esc(n)+'</td><td class="n">'+sum[n]+'</td><td class="n">'+DS.caps[n]+'</td><td><span class="b '+c+'">'+Math.round(u*100)+'%</span>'+(u>1?' acima da capacidade':'')+'</td></tr>';}).join('')+(un?'<tr><td><b>Sem capacidade</b></td><td class="n"><b>'+un+'</b></td><td></td><td><span class="b red">Precisa de apoio (coringa, turno extra)</span></td></tr>':'')+'</tbody></table>';}
+
+/* ================= MAPA (LOGI GEO) ================= */
+var M={cx:0,cy:0,z:12,pts:[],sel:null,mode:'',draft:[],tiles:new Map(),W:0,H:0,dpr:1,drag:null,loaded:false},cv,cx2;
+var WS=function(z){return 256*Math.pow(2,z);};
+function proj(la,lo,z){var s=WS(z),sn=Math.sin(la*Math.PI/180);return [(lo+180)/360*s,(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*s];}
+function unproj(x,y,z){var s=WS(z),n=Math.PI-2*Math.PI*y/s;return [180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n))),x/s*360-180];}
+function mapRows(){var e=$('mE').value,b=$('mB').value,s=$('mS').value;return R().filter(function(p){return p.la!=null&&(!e||p.e===e)&&(!b||p.b===b)&&(!s||p.s===s);});}
+function fillMapFilters(){var rows=R(),fill=function(id,key,label){var el=$(id),prev=el.value,vs=Array.from(new Set(rows.map(function(p){return p[key];}).filter(Boolean))).sort();el.innerHTML='<option value="">'+label+'</option>'+vs.map(function(v){return '<option>'+esc(v)+'</option>';}).join('');if(vs.indexOf(prev)>=0)el.value=prev;};fill('mE','e','Todos');fill('mB','b','Todos');
+  var ds=Array.from(new Set(P.map(function(p){return p.e;}).filter(Boolean))).sort();$('aDrv').innerHTML='<option value="">(sem responsável)</option>'+ds.map(function(v){return '<option>'+esc(v)+'</option>';}).join('');}
+function sizeCanvas(){var r=cv.getBoundingClientRect();M.dpr=window.devicePixelRatio||1;M.W=Math.max(300,Math.round(r.width));M.H=Math.round(r.height)||540;cv.width=M.W*M.dpr;cv.height=M.H*M.dpr;cx2.setTransform(M.dpr,0,0,M.dpr,0,0);}
+function fitMap(){var pts=M.pts;if(!pts.length){var c=proj(SET.lat,SET.lon,12);M.z=12;M.cx=c[0];M.cy=c[1];return;}
+  var a=90,b=-90,c=180,d=-180;pts.forEach(function(p){if(p.la<a)a=p.la;if(p.la>b)b=p.la;if(p.lo<c)c=p.lo;if(p.lo>d)d=p.lo;});
+  var z=17;for(;z>2;z--){var p1=proj(b,c,z),p2_=proj(a,d,z);if(p2_[0]-p1[0]<M.W-80&&p2_[1]-p1[1]<M.H-80)break;}
+  var ce=proj((a+b)/2,(c+d)/2,z);M.z=z;M.cx=ce[0];M.cy=ce[1];}
+function s2w(sx,sy){return [M.cx+sx-M.W/2,M.cy+sy-M.H/2];}
+function ll2s(la,lo){var q=proj(la,lo,M.z);return [q[0]-M.cx+M.W/2,q[1]-M.cy+M.H/2];}
+function pip(la,lo,poly){var ins=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var yi=poly[i][0],xi=poly[i][1],yj=poly[j][0],xj=poly[j][1];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)ins=!ins;}return ins;}
+function drawMap(){if(!cx2)return;cx2.clearRect(0,0,M.W,M.H);cx2.fillStyle='#F7F5F0';cx2.fillRect(0,0,M.W,M.H);
+  var bg=$('lyBg').checked&&SET.tileUrl;
+  if(bg){var tz=Math.max(0,Math.min(19,Math.round(M.z))),n=Math.pow(2,tz),x0=Math.floor((M.cx-M.W/2)/256),x1=Math.floor((M.cx+M.W/2)/256),y0=Math.floor((M.cy-M.H/2)/256),y1=Math.floor((M.cy+M.H/2)/256);
+    if(tz===M.z){for(var tx=x0;tx<=x1;tx++)for(var ty=y0;ty<=y1;ty++){if(ty<0||ty>=n)continue;var wx=((tx%n)+n)%n,url=SET.tileUrl.replace('{z}',tz).replace('{x}',wx).replace('{y}',ty),im=M.tiles.get(url);
+      if(!im){im=new Image();im.referrerPolicy='strict-origin-when-cross-origin';im.onload=drawMap;im.src=url;M.tiles.set(url,im);}
+      if(im.complete&&im.naturalWidth)cx2.drawImage(im,tx*256-M.cx+M.W/2,ty*256-M.cy+M.H/2,256,256);}}}
+  // grade de referência
+  if(!bg){cx2.strokeStyle='#E5E0D3';cx2.lineWidth=1;var step=64;for(var gx=((M.W/2-M.cx)%step+step)%step;gx<M.W;gx+=step){cx2.beginPath();cx2.moveTo(gx,0);cx2.lineTo(gx,M.H);cx2.stroke();}for(var gy=((M.H/2-M.cy)%step+step)%step;gy<M.H;gy+=step){cx2.beginPath();cx2.moveTo(0,gy);cx2.lineTo(M.W,gy);cx2.stroke();}}
+  // áreas
+  if($('lyAreas').checked){AREAS.forEach(function(a){cx2.beginPath();a.pts.forEach(function(q,i){var s=ll2s(q[0],q[1]);i?cx2.lineTo(s[0],s[1]):cx2.moveTo(s[0],s[1]);});cx2.closePath();cx2.fillStyle=a.cor+'33';cx2.fill();cx2.strokeStyle=a.cor;cx2.lineWidth=2;cx2.stroke();var c0=ll2s(a.pts[0][0],a.pts[0][1]);cx2.fillStyle='#11222E';cx2.font='600 13px system-ui';cx2.fillText(a.nome,c0[0]+4,c0[1]-4);});}
+  // calor
+  if($('lyHeat').checked){M.pts.forEach(function(p){if(p.s!=='I'&&p.s!=='D')return;var s=ll2s(p.la,p.lo);if(s[0]<-40||s[0]>M.W+40||s[1]<-40||s[1]>M.H+40)return;var g=cx2.createRadialGradient(s[0],s[1],0,s[0],s[1],28);g.addColorStop(0,'rgba(179,38,30,0.32)');g.addColorStop(1,'rgba(179,38,30,0)');cx2.fillStyle=g;cx2.beginPath();cx2.arc(s[0],s[1],28,0,6.283);cx2.fill();});}
+  // pontos
+  if($('lyPts').checked){M.pts.forEach(function(p){var s=ll2s(p.la,p.lo);if(s[0]<-10||s[0]>M.W+10||s[1]<-10||s[1]>M.H+10)return;cx2.beginPath();cx2.arc(s[0],s[1],4,0,6.283);if(p.gs==='revisar'||p.gs==='nao'){cx2.fillStyle='#fff';cx2.fill();cx2.strokeStyle=COLOR[p.s]||'#555';cx2.lineWidth=2;cx2.stroke();}else{cx2.fillStyle=COLOR[p.s]||'#555';cx2.globalAlpha=0.8;cx2.fill();cx2.globalAlpha=1;}});}
+  if(M.sel&&M.sel.la!=null){var s=ll2s(M.sel.la,M.sel.lo);cx2.beginPath();cx2.arc(s[0],s[1],10,0,6.283);cx2.strokeStyle='#11222E';cx2.lineWidth=3;cx2.stroke();}
+  if(M.draft.length){cx2.beginPath();M.draft.forEach(function(q,i){var s=ll2s(q[0],q[1]);i?cx2.lineTo(s[0],s[1]):cx2.moveTo(s[0],s[1]);});cx2.strokeStyle='#2457C5';cx2.lineWidth=2;cx2.setLineDash([6,4]);cx2.stroke();cx2.setLineDash([]);M.draft.forEach(function(q){var s=ll2s(q[0],q[1]);cx2.fillStyle='#2457C5';cx2.fillRect(s[0]-4,s[1]-4,8,8);});}
+  // rótulos de bairro e escala
+  if(M.z>=12){var bm=Object.create(null);M.pts.forEach(function(p){if(!p.b)return;var o=bm[p.b]||(bm[p.b]={la:0,lo:0,n:0});o.la+=p.la;o.lo+=p.lo;o.n++;});cx2.fillStyle='#4A5866';cx2.font='12px system-ui';Object.keys(bm).slice(0,60).forEach(function(b){var o=bm[b],s=ll2s(o.la/o.n,o.lo/o.n);if(s[0]>0&&s[0]<M.W&&s[1]>0&&s[1]<M.H)cx2.fillText(b,s[0]-20,s[1]-8);});}
+  var mpp=156543.03*Math.cos(SET.lat*Math.PI/180)/Math.pow(2,M.z),km=[0.1,0.2,0.5,1,2,5,10,20,50].filter(function(k){return k*1000/mpp<160;}).pop()||0.1,wpx=km*1000/mpp;cx2.fillStyle='#11222E';cx2.fillRect(14,M.H-22,wpx,3);cx2.font='12px system-ui';cx2.fillText((km<1?km*1000+' m':km+' km')+' (linha reta)',14,M.H-28);
+  if(bg&&SET.tileAttr){cx2.font='11px system-ui';var tw=cx2.measureText(SET.tileAttr).width;cx2.fillStyle='rgba(255,255,255,.85)';cx2.fillRect(M.W-tw-12,M.H-18,tw+10,16);cx2.fillStyle='#11222E';cx2.fillText(SET.tileAttr,M.W-tw-7,M.H-6);}}
+function rMapa(){cv=cv||$('map');cx2=cx2||cv.getContext('2d');fillMapFilters();sizeCanvas();M.pts=mapRows();var rows=R().filter(function(p){return p.la==null;}).length;
+  $('mInfo').textContent=fmtN(M.pts.length)+' pacotes no mapa'+(rows?' · '+fmtN(rows)+' sem coordenada':'')+'. Pontos vazados = localização a revisar. Distâncias do mapa são em linha reta.'+(SET.tileUrl?'':' Fundo de mapa desligado (configure em "Dados e LGPD").');
+  $('mLeg').innerHTML=['E','I','D','P'].map(function(k){return '<span><i class="dot" style="background:'+COLOR[k]+'"></i>'+SNAME[k]+'</span>';}).join('')+'<span><i class="dot" style="background:#fff;border:2px solid #555"></i>Localização a revisar</span>';
+  if(!M.loaded||M.pts.length&&!M.fitted){fitMap();M.fitted=M.pts.length>0;M.loaded=true;}drawMap();rGeo();rAreas();rCrit();rSel();}
+function zoomAt(sx,sy,dz){var nz=Math.max(2,Math.min(19,M.z+dz));if(nz===M.z)return;var w=s2w(sx,sy),ll=unproj(w[0],w[1],M.z),q=proj(ll[0],ll[1],nz);M.z=nz;M.cx=q[0]-(sx-M.W/2);M.cy=q[1]-(sy-M.H/2);drawMap();}
+function rSel(){var p=M.sel,el=$('mSel');if(!p){el.innerHTML='<p class="note">Clique em um ponto do mapa.</p>';return;}
+  var gsT={ok:'Localizado (alta confiança)',conf:'Confirmado pelo operador',man:'Corrigido manualmente',revisar:'A revisar',nao:'Não localizado','':'Sem tentativa de localização'}[p.gs||''];
+  var links=(p.ad?'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.ad+', '+(p.b||'')+', '+SET.cidade+' '+SET.uf)+'" target="_blank" rel="noopener">Conferir endereço no Google Maps</a>':'')+(p.la!=null?' · <a href="https://www.openstreetmap.org/?mlat='+p.la+'&mlon='+p.lo+'#map=18/'+p.la+'/'+p.lo+'" target="_blank" rel="noopener">Ver coordenada no OpenStreetMap</a>':'');
+  var cands=(p.gcand||[]).map(function(c,i){return '<li>'+esc(c.disp||'')+' <button class="sec sm" data-cand="'+i+'" type="button">Usar este</button></li>';}).join('');
+  el.innerHTML='<table><tbody><tr><th>Data</th><td>'+esc(p.d)+'</td></tr><tr><th>Transportadora</th><td>'+esc(p.t)+'</td></tr><tr><th>Rota / bairro</th><td>'+esc(p.r)+' · '+esc(p.b)+'</td></tr><tr><th>Entregador</th><td>'+esc(p.e)+'</td></tr><tr><th>Situação</th><td>'+SNAME[p.s]+(p.mo?' · '+esc(p.mo):'')+'</td></tr><tr><th>Endereço</th><td>'+esc(p.ad)+'</td></tr><tr><th>Coordenada</th><td>'+(p.la!=null?p.la.toFixed(6)+', '+p.lo.toFixed(6):'—')+'</td></tr><tr><th>Localização</th><td>'+gsT+(p.gc?' · confiança '+esc(p.gc):'')+(p.gsrc?' · fonte '+esc(p.gsrc):'')+'</td></tr></tbody></table><p>'+links+'</p>'+(cands?'<p class="note">Outras possibilidades encontradas:</p><ul>'+cands+'</ul>':'')+
+  '<div class="row"><label class="inl">Colar coordenada "lat, lon" (do Google Maps: botão direito › copiar) <input id="selLL" style="width:210px" placeholder="-22.3700, -41.7800"></label><button type="button" class="sm" id="selApply">Aplicar</button></div><div class="row"><button type="button" class="sec sm" id="selFix">Corrigir clicando no mapa</button><button type="button" class="sm" id="selConf"'+(p.la==null?' disabled':'')+'>Confirmar localização</button></div>';}
+async function setGeo(p,la,lo,gs,motivo){var antes={la:p.la,lo:p.lo,gs:p.gs};p.la=la;p.lo=lo;p.gs=gs;p.gsrc=gs==='man'?'manual':p.gsrc;p.gd=ymd(new Date());await dbPut('pacotes',p);var g={id:'g'+Date.now()+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),pid:p.id,antes:antes,depois:{la:la,lo:lo,gs:gs},obs:motivo};GEOLOG.push(g);await dbPut('geolog',g);
+  // aplica ao cache quando houve correção humana
+  if(p.ad&&(gs==='man'||gs==='conf')){var k=akey(p),c={id:k,la:la,lo:lo,conf:'humana',src:'operador',date:ymd(new Date())};GC.set(k,c);await dbPut('geocache',c);}
+  dirty();M.pts=mapRows();drawMap();rSel();rGeo();rCrit();}
+function rGeo(){var g=geoStats(R());$('gStats').innerHTML='<div class="kpis" style="margin:0 0 8px">'+kpi('Com endereço',fmtN(g.com))+kpi('Localizados',g.com?pct(g.loc/g.com):'—')+kpi('Validados',g.com?pct(g.val/g.com):'—')+kpi('A revisar',fmtN(g.rev))+kpi('Sem tentativa',fmtN(g.sem))+kpi('Incompletos',fmtN(g.inc))+kpi('Duplicados (mesmo dia)',fmtN(g.dup))+'</div><p class="note">Provedor de localização: <b>'+({off:'desligado',nominatim:'Nominatim público (apenas testes pequenos)',custom:'personalizado'}[SET.geoProv]||'desligado')+'</b>. Só endereços com alta confiança entram como "validados"; o resto vai para a fila de revisão.</p>';
+  var q=R().filter(function(p){return p.gs==='revisar'||p.gs==='nao';}).slice(0,50);
+  $('gQueue').innerHTML=q.length?'<table><thead><tr><th>Endereço</th><th>Bairro</th><th>Situação</th><th aria-label="Ações"></th></tr></thead><tbody>'+q.map(function(p){return '<tr><td>'+esc(p.ad)+'</td><td>'+esc(p.b)+'</td><td>'+(p.gs==='nao'?'Não localizado':'Confiança '+esc(p.gc||'baixa'))+'</td><td><button class="sec sm" data-view="'+esc(p.id)+'" type="button">Revisar</button></td></tr>';}).join('')+'</tbody></table>':'<p class="note">Nada para revisar.</p>';}
+function geoProvider(){if(SET.geoProv==='nominatim')return {url:'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=3&countrycodes=br&accept-language=pt-BR&q={q}',max:50,int:Math.max(1.1,SET.geoInt)};if(SET.geoProv==='custom'&&SET.geoUrl&&SET.geoUrl.indexOf('{q}')>=0)return {url:SET.geoUrl,max:SET.geoMax,int:SET.geoInt};return null;}
+function scoreGeo(arr,p){if(!Array.isArray(arr)||!arr.length)return {status:'nao',conf:'nenhuma',cands:[]};
+  var cands=arr.slice(0,3).map(function(x){var a=x.address||{},at=x.addresstype||x.type||'',lvl=(a.house_number||/^(house|building)$/.test(at))?3:(/^(road|highway|street)$/.test(at)||x.category==='highway')?2:1;return {la:+x.lat,lo:+x.lon,disp:x.display_name||'',hn:a.house_number||'',lvl:lvl};}).filter(function(c){return isFinite(c.la)&&isFinite(c.lo);});
+  if(!cands.length)return {status:'nao',conf:'nenhuma',cands:[]};var t=cands[0],num=((p.ad||'').match(/\b(\d{1,5})\b/)||[])[1],matched=t.lvl===3&&t.hn&&num&&String(t.hn).replace(/\D/g,'')===num,inReg=inRegion(t.la,t.lo),amb=cands.some(function(c,i){return i>0&&hav(c.la,c.lo,t.la,t.lo)>0.3;});
+  var conf=(t.lvl===3&&matched&&inReg&&!amb)?'alta':(t.lvl>=2&&inReg)?'media':'baixa';return {status:conf==='alta'?'ok':'revisar',conf:conf,cands:cands,out:!inReg};}
+var GEO={run:false,cancel:false};
+async function geoRun(){var pv=geoProvider();if(!pv){toast('Escolha um provedor de localização em "Dados e LGPD" (ou importe coordenadas do arquivo).');return;}
+  var todo=R().filter(function(p){return p.ad&&p.la==null&&!p.gs;}),keys=new Map();todo.forEach(function(p){var k=akey(p);if(!keys.has(k))keys.set(k,[]);keys.get(k).push(p);});
+  if(!keys.size){toast('Não há endereços novos para localizar.');return;}
+  if(!confirm('Os endereços serão ENVIADOS a um servidor externo para localização. Continuar?'))return;
+  if(SET.geoProv==='nominatim'&&!confirm('O Nominatim público só aceita 1 consulta por segundo e desencoraja uso periódico em lote. Use apenas para um teste pequeno (máx. 50 endereços). Continuar?'))return;
+  GEO.run=true;GEO.cancel=false;$('gRun').disabled=true;$('gStop').disabled=false;$('gProg').classList.remove('hidden');var ks=Array.from(keys.keys()),total=Math.min(ks.length,pv.max),done=0,fromCache=0,last=0,errs=0;
+  for(var i=0;i<total&&!GEO.cancel;i++){var k=ks[i],ps=keys.get(k),res,c=GC.get(k);
+    if(c&&c.res){res=c.res;fromCache++;}
+    else{var wait=pv.int*1000-(Date.now()-last);if(wait>0)await sleep(wait);last=Date.now();
+      try{var r=await fetch(pv.url.replace('{q}',encodeURIComponent(ps[0].ad+', '+(ps[0].b||'')+', '+SET.cidade+', '+SET.uf+', Brasil')));if(!r.ok)throw new Error('HTTP '+r.status);res=scoreGeo(await r.json(),ps[0]);c={id:k,res:res,src:SET.geoProv,date:ymd(new Date())};GC.set(k,c);await dbPut('geocache',c);}
+      catch(e){errs++;$('gMsg').textContent='Erro na consulta ('+e.message+'). '+(errs>=3?'Parando após 3 erros.':'');if(errs>=3)break;continue;}}
+    for(var j=0;j<ps.length;j++){var p=ps[j];p.gs=res.status;p.gc=res.conf;p.gsrc=(c&&c.src)||SET.geoProv;p.gd=ymd(new Date());p.gcand=res.cands;if(res.cands.length&&res.status!=='nao'){p.la=res.cands[0].la;p.lo=res.cands[0].lo;}}
+    await dbBulk('pacotes',ps);done++;$('gProg').firstChild.style.width=Math.round((i+1)/total*100)+'%';$('gMsg').textContent='Localizando… '+(i+1)+' de '+total+' endereços únicos ('+fromCache+' do cache).';}
+  GEO.run=false;$('gRun').disabled=false;$('gStop').disabled=true;$('gProg').classList.add('hidden');$('gMsg').textContent='Concluído: '+done+' endereços únicos processados ('+fromCache+' vieram do cache).'+(ks.length>total?' Restam '+(ks.length-total)+' para a próxima execução.':'');dirty();M.pts=mapRows();drawMap();rGeo();rCrit();}
+async function geoSaveEdit(){}
+/* áreas */
+function rAreas(){var rows=mapRows(),tot=rows.length,inAny=0;rows.forEach(function(p){if(AREAS.some(function(a){return pip(p.la,p.lo,a.pts);}))inAny++;});
+  if(!AREAS.length){$('aList').innerHTML='<p class="note">Nenhuma área desenhada.</p>';return;}
+  var ov=[];for(var i=0;i<AREAS.length;i++)for(var j=i+1;j<AREAS.length;j++)if(overlap(AREAS[i],AREAS[j]))ov.push(AREAS[i].nome+' × '+AREAS[j].nome);
+  $('aList').innerHTML='<table><thead><tr><th>Área</th><th>Responsável</th><th class="n">Pacotes</th><th>Conclusão</th><th aria-label="Ações"></th></tr></thead><tbody>'+AREAS.map(function(a){var ins=rows.filter(function(p){return pip(p.la,p.lo,a.pts);}),A=agg(ins,function(){return 'x';})[0];return '<tr><td><i class="dot" style="background:'+esc(a.cor)+'"></i>'+esc(a.nome)+'</td><td>'+esc(a.e||'—')+'</td><td class="n">'+ins.length+'</td><td>'+(A&&A.fin?pct(A.rate):'—')+'</td><td><button class="sec sm" data-delarea="'+esc(a.id)+'" type="button">Excluir</button></td></tr>';}).join('')+'</tbody></table><p class="note">Cobertura: '+(tot?pct(inAny/tot):'—')+' dos pacotes georreferenciados estão dentro de alguma área.'+(ov.length?' <b>Sobreposição:</b> '+esc(ov.join('; '))+'.':'')+'</p>';}
+function overlap(a,b){var bb=function(x){var r=[90,-90,180,-180];x.pts.forEach(function(q){r[0]=Math.min(r[0],q[0]);r[1]=Math.max(r[1],q[0]);r[2]=Math.min(r[2],q[1]);r[3]=Math.max(r[3],q[1]);});return r;},A=bb(a),B=bb(b),la0=Math.max(A[0],B[0]),la1=Math.min(A[1],B[1]),lo0=Math.max(A[2],B[2]),lo1=Math.min(A[3],B[3]);if(la0>=la1||lo0>=lo1)return false;
+  for(var i=0;i<=24;i++)for(var j=0;j<=24;j++){var la=la0+(la1-la0)*i/24,lo=lo0+(lo1-lo0)*j/24;if(pip(la,lo,a.pts)&&pip(la,lo,b.pts))return true;}return false;}
+/* regiões críticas (grade ~500 m) */
+function rCrit(){var cells=new Map(),S=0.005;mapRows().forEach(function(p){var k=Math.floor(p.la/S)+'|'+Math.floor(p.lo/S),c=cells.get(k);if(!c){c={la:(Math.floor(p.la/S)+0.5)*S,lo:(Math.floor(p.lo/S)+0.5)*S,rows:[]};cells.set(k,c);}c.rows.push(p);});
+  var L=Array.from(cells.values()).map(function(c){var A=agg(c.rows,function(){return 'x';})[0],bm=Object.create(null);c.rows.forEach(function(p){if(p.b)bm[p.b]=(bm[p.b]||0)+1;});var b=Object.keys(bm).sort(function(x,y){return bm[y]-bm[x];})[0]||'—';return {la:c.la,lo:c.lo,fin:A.fin,all:A.all,rate:A.rate,b:b};}).filter(function(c){return c.fin>0;});
+  var crit=L.filter(function(c){return c.fin>=SET.minCel;}).sort(function(a,b){return a.rate-b.rate;}).slice(0,6),vol=L.slice().sort(function(a,b){return b.all-a.all;}).slice(0,6);
+  var tb=function(l,t){return '<h3>'+t+'</h3>'+(l.length?'<table><thead><tr><th>Bairro predominante</th><th class="n">Pacotes</th><th>Conclusão</th><th aria-label="Ações"></th></tr></thead><tbody>'+l.map(function(c){return '<tr><td>'+esc(c.b)+'</td><td class="n">'+c.all+'</td><td>'+barCell(c.rate)+'</td><td><button class="sec sm" data-goto="'+c.la+','+c.lo+'" type="button">Ver</button></td></tr>';}).join('')+'</tbody></table>':'<p class="note">Sem dados com coordenadas.</p>');};
+  $('gCrit').innerHTML=tb(crit,'Quadrantes de ~500 m com pior conclusão')+tb(vol,'Quadrantes com maior volume')+'<p class="note">Quadrantes críticos exigem ao menos '+SET.minCel+' pacotes finalizados.</p>';}
+
+/* ================= DADOS / CONFIG ================= */
+var SF=[['cidade','Cidade (para localizar endereços)','text'],['uf','UF','text'],['lat','Latitude do centro da região','number'],['lon','Longitude do centro da região','number'],['raio','Raio da região atendida (km)','number'],['minVol','Volume mínimo por item nos rankings','number'],['yel','Atenção abaixo de (% conclusão)','number'],['red','Crítica abaixo de (% conclusão)','number'],['meta','Meta de conclusão definida por você (%)','number'],['F','Fator de margem F da capacidade','number'],['minDias','Mínimo de dias para capacidade','number'],['minCel','Mínimo de pacotes por quadrante crítico','number'],['geoProv','Provedor de localização de endereços','sel'],['geoUrl','URL do provedor personalizado (use {q} no lugar do endereço)','text'],['geoMax','Máx. endereços por execução (personalizado)','number'],['geoInt','Intervalo entre consultas (segundos)','number'],['tileUrl','Fundo de mapa: URL das telhas, com {z} {x} {y} (opcional)','text'],['tileAttr','Fundo de mapa: texto de atribuição (obrigatório se usar)','text']];
+function rDados(){var f=$('setForm');f.innerHTML='';SF.forEach(function(s){var w=document.createElement('label'),k=s[0];w.className='f';if(s[2]==='sel')w.innerHTML='<span>'+s[1]+'</span><select id="s_'+k+'"><option value="off">Desligado</option><option value="nominatim">Nominatim público (teste pequeno)</option><option value="custom">Meu servidor / provedor</option></select>';else w.innerHTML='<span>'+s[1]+'</span><input id="s_'+k+'" type="'+s[2]+'" step="any">';f.appendChild(w);$('s_'+k).value=SET[k];});
+  var n=document.createElement('p');n.className='note';n.style.gridColumn='1/-1';n.innerHTML='<b>Localização:</b> o Nominatim público limita a 1 consulta/segundo, exige cache e desencoraja uso periódico em lote; por isso vem desligado. Para uso diário, use seu próprio servidor ou um provedor contratado com API compatível (resposta no formato do Nominatim). <b>Fundo de mapa:</b> o servidor do OpenStreetMap recusa páginas abertas como arquivo local; informe um provedor de telhas que permita esse uso e preencha a atribuição.';f.appendChild(n);}
+async function saveSettings(){SF.forEach(function(s){var el=$('s_'+s[0]),v=el.value;SET[s[0]]=s[2]==='number'?(isFinite(parseFloat(v))?parseFloat(v):DEF[s[0]]):v.trim();});var lim={lat:[-90,90],lon:[-180,180],raio:[1,20000],minVol:[1,1e6],yel:[1,100],red:[1,100],meta:[1,100],F:[0.5,1],minDias:[1,365],minCel:[1,1e6],geoMax:[1,1000],geoInt:[1,60]};Object.keys(lim).forEach(function(k){SET[k]=Math.min(lim[k][1],Math.max(lim[k][0],SET[k]));});if(SET.red>SET.yel)SET.red=SET.yel;await saveSet();dirty();toast('Configurações salvas.');render();}
+async function backup(){var ruins=P.filter(function(p){return !dataReal(p.d);});if(ruins.length&&!confirm(ruins.length+' registro(s) têm data que não existe (ex.: '+ruins[0].d+'). Um backup com eles será recusado na restauração. Baixar mesmo assim?'))return;
+  var o={app:'LOGI SMART',v:1,at:new Date().toISOString(),pacotes:P,imports:IMPORTS,areas:AREAS,geolog:GEOLOG,geocache:Array.from(GC.values()),settings:await dbAll('settings')};save(new Blob([JSON.stringify(o)],{type:'application/json'}),'backup-logismart-'+ymd(new Date())+'.json');}
+/* ---- validação de backup: nada é gravado antes de o arquivo inteiro passar ---- */
+var BK_MAX=80*1024*1024;
+function vErr(m){throw new Error(m);}
+function vObj(v,w){if(!v||typeof v!=='object'||Array.isArray(v))vErr(w+': registro inválido');return v;}
+function vList(v,w){if(!Array.isArray(v))vErr(w+' deveria ser uma lista');if(v.length>500000)vErr(w+' tem registros demais');return v;}
+function vStr(v,w,max){if(v===undefined||v===null)return '';if(typeof v==='number'&&isFinite(v))v=String(v);if(typeof v!=='string'||v.length>(max||20000))vErr(w+': texto inválido');if(/^(__proto__|constructor|prototype)$/.test(v))v='('+v+')';return v;}
+function vId(v,w){v=vStr(v,w,30000);if(!v)vErr(w+': registro sem identificador');return v;}
+function vNum(v,w,min,max){if(typeof v!=='number'||!isFinite(v)||v<min||v>max)vErr(w+': número inválido');return v;}
+function vOne(v,w,ok){if(ok.indexOf(v)<0)vErr(w+': valor inesperado');return v;}
+function vDate(v,w){if(typeof v!=='string'||!dataReal(v))vErr(w+': data inexistente ou fora do formato ('+String(v).slice(0,20)+')');return v;}
+function vDateOpt(v,w){if(v!==undefined&&v!=='')vDate(v,w);return v||'';}
+function vStamp(v,w){v=vStr(v,w,40);if(v&&(isNaN(Date.parse(v))||!dataReal(v.slice(0,10))))vErr(w+': data/hora inválida');return v;}
+function vReq(x,keys,w){keys.split(' ').forEach(function(k){if(!Object.prototype.hasOwnProperty.call(x,k))vErr(w+': campo obrigatório ausente ('+k+')');});}
+var GSV=['','ok','conf','man','revisar','nao'],CONF=['','alta','media','baixa','nenhuma'];
+function vLL(o,x,w){if(x.la!=null||x.lo!=null){o.la=vNum(x.la,w,-90,90);o.lo=vNum(x.lo,w,-180,180);}return o;}
+function vCands(v,w){return vList(v,w).map(function(c){vObj(c,w);return vLL({disp:vStr(c.disp,w),hn:vStr(c.hn,w,40),lvl:c.lvl==null?1:vNum(c.lvl,w,0,9)},c,w);});}
+function vPacote(x,i){var w='pacote '+(i+1);vObj(x,w);vReq(x,'id d m y t r e b s so mo ad cp imp gs',w);var d=vDate(x.d,w),o={id:vId(x.id,w),d:d,m:d.slice(0,7),y:d.slice(0,4),s:vOne(x.s,w+' (situação)',['E','I','D','P'])};
+  ['t','r','e','b','so','mo','ad','cp','imp'].forEach(function(k){o[k]=vStr(x[k],w);});
+  o.gs=vOne(x.gs||'',w,GSV);vLL(o,x,w);if(x.gc!==undefined)o.gc=vOne(x.gc,w,CONF);if(x.gsrc!==undefined)o.gsrc=vStr(x.gsrc,w,40);if(x.gd!==undefined)o.gd=vDateOpt(x.gd,w);
+  if(x.gcand!==undefined)o.gcand=vCands(x.gcand,w);if(x.demo)o.demo=true;return o;}
+function vImport(x,i){var w='importação '+(i+1);vObj(x,w);vReq(x,'id name at linhas novos atual',w);var o={id:vId(x.id,w),name:vStr(x.name,w),at:vStamp(x.at,w)};['linhas','novos','atual','semData'].forEach(function(k){o[k]=x[k]===undefined?0:vNum(x[k],w,0,1e7);});return o;}
+function vArea(x,i){var w='área '+(i+1);vObj(x,w);vReq(x,'id nome pts e cor',w);var pts=vList(x.pts,w);if(pts.length<3||pts.length>2000)vErr(w+': desenho inválido');if(typeof x.cor!=='string'||!/^#[0-9a-fA-F]{6}$/.test(x.cor))vErr(w+': cor inválida');
+  return {id:vId(x.id,w),nome:vStr(x.nome,w),e:vStr(x.e,w),cor:x.cor,pts:pts.map(function(q){if(!Array.isArray(q))vErr(w+': ponto inválido');return [vNum(q[0],w,-90,90),vNum(q[1],w,-180,180)];})};}
+function vPos(x,w){vObj(x,w);return vLL({gs:vOne(x.gs||'',w,GSV)},x,w);}
+function vGeolog(x,i){var w='histórico de localização '+(i+1);vObj(x,w);vReq(x,'id ts pid antes depois obs',w);return {id:vId(x.id,w),ts:vStamp(x.ts,w),pid:vStr(x.pid,w),antes:vPos(x.antes,w),depois:vPos(x.depois,w),obs:vStr(x.obs,w,300)};}
+function vCache(x,i){var w='cache de localização '+(i+1);vObj(x,w);vReq(x,'id res src date',w);var r=vObj(x.res,w);vReq(r,'status cands',w);return {id:vId(x.id,w),src:vStr(x.src,w,40),date:vDateOpt(x.date,w),res:{status:vOne(r.status,w,GSV),conf:vOne(r.conf||'',w,CONF),cands:vCands(r.cands,w),out:!!r.out}};}
+/* endereços de servidores (localização e mapa) nunca vêm do backup: mantêm os deste aparelho */
+var BK_LOCAL=['geoProv','geoUrl','geoMax','geoInt','tileUrl','tileAttr'];
+function vSetting(x,i){var w='configuração '+(i+1);vObj(x,w);var id=vId(x.id,w),o={id:id};
+  if(id==='cfg'){Object.keys(DEF).forEach(function(k){if(BK_LOCAL.indexOf(k)>=0){o[k]=SET[k];return;}if(x[k]===undefined)return;o[k]=typeof DEF[k]==='number'?vNum(x[k],w+' ('+k+')',-1e9,1e9):vStr(x[k],w,200);});return o;}
+  if(id.indexOf('map:')!==0)vErr(w+': tipo desconhecido');var m=vObj(x.map,w),st=vObj(x.st||{},w);o.map={};o.st={};
+  IFIELDS.forEach(function(f){var c=m[f[0]];if(c!==undefined)o.map[f[0]]=c===null?null:vNum(c,w,0,1000);});
+  Object.keys(st).forEach(function(k){o.st[vStr(k,w)]=vOne(st[k],w,['E','I','D','P']);});return o;}
+function vBackup(o){vObj(o,'arquivo');if(o.app!=='LOGI SMART'||o.v!==1||!Array.isArray(o.pacotes))vErr('não é um backup do LOGI SMART');
+  vStamp(o.at,'data do backup');if(!o.at)vErr('backup sem data de criação');var rules={pacotes:vPacote,imports:vImport,areas:vArea,geolog:vGeolog,geocache:vCache,settings:vSetting},out={};
+  Object.keys(rules).forEach(function(n){var seen=new Set();if(!Object.prototype.hasOwnProperty.call(o,n))vErr('backup incompleto: falta a lista "'+n+'"');out[n]=vList(o[n],n).map(function(x,i){var r=rules[n](x,i);if(seen.has(r.id))vErr(n+': identificador repetido');seen.add(r.id);return r;});});return out;}
+/* uma única transação: ou grava tudo, ou nada muda */
+function dbReplaceAll(data){return new Promise(function(res,rej){if(!db)return rej(new Error('armazenamento local indisponível'));var t=db.transaction(STORES,'readwrite');
+  t.oncomplete=function(){res();};t.onabort=function(){rej(t.error||new Error('gravação cancelada; os dados anteriores foram mantidos'));};
+  try{STORES.forEach(function(n){var s=t.objectStore(n);s.clear();data[n].forEach(function(r){s.put(r);});});}catch(e){t.abort();}});}
+async function restore(file){try{if(file.size>BK_MAX)vErr('arquivo grande demais');var data=vBackup(JSON.parse(await file.text()));
+    if(!confirm('Arquivo conferido. Restaurar substitui TODOS os dados atuais por '+data.pacotes.length+' pacotes do backup. Continuar?'))return;
+    if(!data.settings.some(function(x){return x.id==='cfg';})){var loc={id:'cfg'},dif=false;BK_LOCAL.forEach(function(k){if(SET[k]!==DEF[k]){loc[k]=SET[k];dif=true;}});if(dif)data.settings.push(loc);}
+    await dbReplaceAll(data);await loadAll();toast('Backup restaurado.');render();}catch(e){toast('Backup recusado, nada foi alterado: '+e.message);}}
+async function wipe(filter,msg){var ids=P.filter(filter).map(function(p){return p.id;});if(!ids.length){toast('Nada a apagar.');return;}if(!confirm(msg.replace('{n}',ids.length)))return;await dbBulkDel('pacotes',ids);var s=new Set(ids);P=P.filter(function(p){return !s.has(p.id);});dirty();refreshFilters();render();toast(ids.length+' registros apagados.');return true;}
+
+/* ================= DEMONSTRAÇÃO (fictícia) ================= */
+function demo(){var seed=20261,rnd=function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;},gau=function(){return (rnd()+rnd()+rnd()-1.5)/1.5;};
+  var Z=[['Zona A',-22.371,-41.787,.05],['Zona B',-22.350,-41.770,.08],['Zona C',-22.395,-41.760,.12],['Zona D',-22.340,-41.810,.17],['Zona E',-22.420,-41.800,.27],['Zona F',-22.385,-41.830,.10]];
+  var MOT=['Destinatário ausente','Endereço incorreto','Falta de tempo na rota','Recusado','Área de difícil acesso','Pacote avariado'],out=[],n=0,drv=[];
+  var CF=[{t:'IMILE',n:3,load:1.0,fail:.02,wb:[1,1,1,1,1,1]},{t:'JET EXPRESS',n:3,load:1.1,fail:0,wb:[1,1.2,1,.8,1.2,1]},{t:'LOGGI',n:2,load:.8,fail:-.03,wb:[.8,.8,1.8,.8,1,1]},{t:'MERCADO LIVRE',n:4,load:1.25,fail:-.05,wb:[.9,1.8,.8,1,.8,1.2]},{t:'SHOPEE',n:3,load:1,fail:.06,wb:[1.6,1,.8,1.3,.8,1]}],di=0;
+  CF.forEach(function(c){for(var q=0;q<c.n;q++){drv.push({n:'Entregador '+(di+1),z:di%6,t:c.t,c:c,cap:18+Math.floor(rnd()*10)});di++;}});
+  var d0=new Date(2026,9,1),d1=new Date(2026,11,19),lastDay=null;
+  for(var d=new Date(d0);d<=d1;d.setDate(d.getDate()+1)){if(d.getDay()===0)continue;var ds=ymd(d);lastDay=new Date(d);
+    drv.forEach(function(v){var over=rnd()<0.18,load=Math.round(v.cap*v.c.load*(0.85+rnd()*0.35)*(over?1.45:1)),zn=Z[v.z];
+      for(var k=0;k<load;k++){var b=Math.floor(rnd()*2),la=zn[1]+(b?0.006:-0.006)+gau()*0.004,lo=zn[2]+(b?0.006:-0.006)+gau()*0.004,pf=Math.max(.01,zn[3]+v.c.fail+(over?0.17:0)),fail=rnd()<pf,s='E',mo='';
+        if(fail){var w0=over?[.1,.08,.55,.05,.15,.07]:[.38,.24,.06,.1,.14,.08],w=w0.map(function(x,ix){return x*v.c.wb[ix];}),ws=w.reduce(function(a,b){return a+b;},0);w=w.map(function(x){return x/ws;});var r=rnd(),a=0,m=0;for(m=0;m<5;m++){a+=w[m];if(r<a)break;}mo=MOT[m];s=rnd()<.55?'I':'D';}
+        var r2=rnd(),o={id:'demo-'+(n++),d:ds,m:ds.slice(0,7),y:ds.slice(0,4),t:v.t,r:zn[0],e:v.n,b:'Bairro '+(v.z*2+1+b),s:s,so:SNAME[s],mo:mo,ad:'Rua Exemplo '+(1+Math.floor(rnd()*220)),cp:'',gs:'',imp:'demo',demo:true};
+        if(r2<0.90){o.la=la;o.lo=lo;o.gs='ok';o.gsrc='demo';}else if(r2<0.95){o.la=la+0.004;o.lo=lo-0.004;o.gs='revisar';o.gc='baixa';o.gsrc='demo';}out.push(o);}});}
+  var nx=new Date(lastDay);do{nx.setDate(nx.getDate()+1);}while(nx.getDay()===0);var nd=ymd(nx);
+  drv.forEach(function(v){var zn=Z[v.z],c=Math.round(v.cap*0.8*v.c.load*(v.z===4?1.3:1));for(var k=0;k<c;k++){var b=Math.floor(rnd()*2);out.push({id:'demo-'+(n++),d:nd,m:nd.slice(0,7),y:nd.slice(0,4),t:v.t,r:zn[0],e:'',b:'Bairro '+(v.z*2+1+b),s:'P',so:'Pendente',mo:'',ad:'Rua Exemplo '+(1+Math.floor(rnd()*220)),cp:'',gs:'',imp:'demo',demo:true});}});
+  return out;}
+async function loadDemo(){if(P.some(function(p){return p.demo;})){toast('Os dados de demonstração já estão carregados.');return;}if(P.length&&!confirm('ATENÇÃO: já existem dados neste aparelho. Os dados FICTÍCIOS de demonstração vão se misturar aos seus nos indicadores. Continuar?'))return;var d=demo(),imp={id:'demo',name:'DEMONSTRAÇÃO (fictícia)',at:new Date().toISOString(),linhas:d.length,novos:d.length,atual:0};await dbBulk('pacotes',d);await dbPut('imports',imp);P=P.concat(d);IMPORTS.push(imp);dirty();refreshFilters();toast('Dados de demonstração carregados (fictícios).');go('inicio');}
+async function delDemo(){if(P.some(function(p){return p.demo;})&&!await wipe(function(p){return p.demo;},'Apagar {n} registros de demonstração?'))return;IMPORTS=IMPORTS.filter(function(i){return i.id!=='demo';});await dbDel('imports','demo');refreshFilters();render();}
+
+/* ================= navegação ================= */
+var TABS=[['inicio','Início',rInicio],['importar','Importar',function(){renderImpList();}],['analise','Análise',rAnalise],['periodos','Mensal e anual',rPeriodos],['capacidade','Capacidade',rCapacidade],['distribuicao','Distribuição',rDistrib],['mapa','Mapa · LOGI GEO',rMapa],['dados','Dados e LGPD',rDados]];
+function go(id){cur=id;TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('hidden',t[0]!==id);$('t-'+t[0]).classList.toggle('active',t[0]===id);});Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('active',b.getAttribute('data-t')===id);b.setAttribute('aria-selected',b.getAttribute('data-t')===id);});render();}
+function render(){$('cnt').textContent=fmtN(R().length)+' de '+fmtN(P.length)+' pacotes no filtro';var t=TABS.filter(function(x){return x[0]===cur;})[0];try{t[2]();}catch(e){console.error(e);toast('Erro ao montar a tela: '+e.message);}}
+async function loadAll(){P=await dbAll('pacotes');IMPORTS=await dbAll('imports');AREAS=await dbAll('areas');GEOLOG=await dbAll('geolog');GC=new Map();(await dbAll('geocache')).forEach(function(c){GC.set(c.id,c);});var s=(await dbAll('settings')).filter(function(x){return x.id==='cfg';})[0];SET=Object.assign({},DEF,s||{});delete SET.id;dirty();refreshFilters();}
+
+/* ================= eventos ================= */
+function wire(){
+  $('tabs').innerHTML=TABS.map(function(t){return '<button type="button" role="tab" data-t="'+t[0]+'">'+t[1]+'</button>';}).join('');
+  $('tabs').addEventListener('click',function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-t');if(t)go(t);});
+  document.addEventListener('click',function(e){var t=e.target,g=t.getAttribute&&t.getAttribute('data-go');if(g)go(g);
+    var x=t.getAttribute&&t.getAttribute('data-exp');if(x)exportRank(x);var di=t.getAttribute&&t.getAttribute('data-delimp');if(di)delImport(di);
+    var v=t.getAttribute&&t.getAttribute('data-view');if(v){var p=P.filter(function(q){return q.id===v;})[0];if(p){M.sel=p;if(p.la!=null){var q=proj(p.la,p.lo,16);M.z=16;M.cx=q[0];M.cy=q[1];}drawMap();rSel();cv.scrollIntoView({behavior:'smooth',block:'center'});}}
+    var gt=t.getAttribute&&t.getAttribute('data-goto');if(gt){var ll=gt.split(',').map(Number),q2=proj(ll[0],ll[1],15);M.z=15;M.cx=q2[0];M.cy=q2[1];drawMap();cv.scrollIntoView({behavior:'smooth',block:'center'});}
+    var da=t.getAttribute&&t.getAttribute('data-delarea');if(da&&confirm('Excluir esta área de entrega?')){AREAS=AREAS.filter(function(a){return a.id!==da;});dbDel('areas',da);drawMap();rAreas();}
+    var cd=t.getAttribute&&t.getAttribute('data-cand');if(cd!==null&&cd!==undefined&&M.sel&&M.sel.gcand){var c=M.sel.gcand[+cd];if(c)setGeo(M.sel,c.la,c.lo,'conf','candidato escolhido');}
+    var tr=t.closest&&t.closest('tr[data-pk]');if(tr)pDetail(tr.getAttribute('data-pk'));});
+  ['btnDemo1','btnDemo2'].forEach(function(i){$(i).addEventListener('click',loadDemo);});$('btnDelDemo').addEventListener('click',delDemo);
+  $('file').addEventListener('change',function(e){if(e.target.files[0])loadFile(e.target.files[0]);e.target.value='';});
+  var dr=$('drop');['dragenter','dragover'].forEach(function(ev){dr.addEventListener(ev,function(e){e.preventDefault();dr.classList.add('over');});});['dragleave','drop'].forEach(function(ev){dr.addEventListener(ev,function(e){e.preventDefault();dr.classList.remove('over');});});dr.addEventListener('drop',function(e){if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);});
+  $('btnImport').addEventListener('click',doImport);
+  $('fT').addEventListener('change',function(){FL.t=$('fT').value;dirty();render();});$('fP').addEventListener('change',function(){applyPeriod();dirty();render();});['fFrom','fTo'].forEach(function(i){$(i).addEventListener('change',function(){$('fP').value='cust';applyPeriod();dirty();render();});});
+  ['minVol','yel','red'].forEach(function(k){$('a_'+k).addEventListener('change',function(){SET[k]=+$('a_'+k).value||DEF[k];saveSet();rAnalise();});});
+  $('pMode').addEventListener('change',function(){PSEL=null;rPeriodos();});$('pMeta').addEventListener('change',function(){SET.meta=+$('pMeta').value||DEF.meta;saveSet();rPeriodos();});$('pExp').addEventListener('click',exportPeriodos);$('pPrint').addEventListener('click',function(){window.print();});
+  [['c_meta','meta'],['c_F','F'],['c_dias','minDias']].forEach(function(x){$(x[0]).addEventListener('change',function(){SET[x[1]]=+$(x[0]).value||DEF[x[1]];saveSet();rCapacidade();});});
+  $('cExp').addEventListener('click',function(){dl('capacidade-entregadores.csv',[['Entregador','Dias','Media_pacotes_dia','Conclusao_%','Referencia','Recomendada','Dias_acima','Conclusao_acima_%','Conclusao_ate_ref_%','Dispersao_km_linha_reta','Leitura']].concat(LASTC.map(function(o){return [o.k,o.dias,+o.media.toFixed(1),+(o.rate*100).toFixed(1),o.ref==null?'':o.ref,o.rec==null?'':o.rec,o.nAcima,o.rAcima==null?'':+(o.rAcima*100).toFixed(1),o.rAte==null?'':+(o.rAte*100).toFixed(1),o.disp==null?'':+o.disp.toFixed(2),{ok:'Dentro da referência',pouco:'Poucos dias',semref:'Nenhum bom dia na meta',sobre:'Sobrecarga provável'}[o.flag]];})));});
+  $('dsGo').addEventListener('click',dsGo);$('dsPlan').addEventListener('change',function(e){var i=e.target.getAttribute('data-pi');if(i!==null){DS.plan[+i].d=e.target.value;dsRender();}});
+  $('dsExp').addEventListener('click',function(){dl('distribuicao-sugerida.csv',[['Zona','Pacotes','Entregador']].concat(DS.plan.map(function(r){return [r.z,r.n,r.d];})));});
+  // mapa
+  ['lyPts','lyHeat','lyAreas','lyBg'].forEach(function(i){$(i).addEventListener('change',drawMap);});['mE','mB','mS'].forEach(function(i){$(i).addEventListener('change',function(){M.pts=mapRows();M.fitted=false;fitMap();drawMap();rAreas();rCrit();});});
+  $('mZi').addEventListener('click',function(){zoomAt(M.W/2,M.H/2,1);});$('mZo').addEventListener('click',function(){zoomAt(M.W/2,M.H/2,-1);});$('mFit').addEventListener('click',function(){fitMap();drawMap();});
+  cv=$('map');cx2=cv.getContext('2d');
+  cv.addEventListener('wheel',function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1:-1);},{passive:false});
+  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);M.drag={x:e.clientX,y:e.clientY,cx:M.cx,cy:M.cy,moved:false};cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',function(e){if(!M.drag)return;var dx=e.clientX-M.drag.x,dy=e.clientY-M.drag.y;if(Math.abs(dx)+Math.abs(dy)>4)M.drag.moved=true;if(M.drag.moved){M.cx=M.drag.cx-dx;M.cy=M.drag.cy-dy;drawMap();}});
+  cv.addEventListener('pointerup',function(e){var d=M.drag;M.drag=null;cv.style.cursor='grab';if(!d||d.moved)return;var r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
+    if(M.mode==='area'){var w=s2w(sx,sy),ll=unproj(w[0],w[1],M.z);M.draft.push(ll);drawMap();return;}
+    if(M.mode==='fix'&&M.sel){var w2=s2w(sx,sy),l2=unproj(w2[0],w2[1],M.z);M.mode='';cv.style.cursor='grab';setGeo(M.sel,l2[0],l2[1],'man','corrigido clicando no mapa');return;}
+    var best=null,bd=12;M.pts.forEach(function(p){var s=ll2s(p.la,p.lo),dd=Math.hypot(s[0]-sx,s[1]-sy);if(dd<bd){bd=dd;best=p;}});M.sel=best;drawMap();rSel();});
+  window.addEventListener('resize',function(){if(cur==='mapa'){sizeCanvas();drawMap();}});
+  $('mSel').addEventListener('click',function(e){var id=e.target.id;if(!M.sel)return;if(id==='selApply'){var ll=parseLL($('selLL').value);if(!ll){toast('Formato: -22.3700, -41.7800');return;}setGeo(M.sel,ll[0],ll[1],'man','coordenada colada pelo operador');}
+    if(id==='selFix'){M.mode='fix';cv.style.cursor='crosshair';toast('Clique no mapa no local correto.');}if(id==='selConf'&&M.sel.la!=null)setGeo(M.sel,M.sel.la,M.sel.lo,'conf','confirmado pelo operador');});
+  $('gRun').addEventListener('click',geoRun);$('gStop').addEventListener('click',function(){GEO.cancel=true;});
+  $('aNew').addEventListener('click',function(){M.mode='area';M.draft=[];$('aDraw').classList.remove('hidden');cv.style.cursor='crosshair';});
+  $('aCancel').addEventListener('click',function(){M.mode='';M.draft=[];$('aDraw').classList.add('hidden');cv.style.cursor='grab';drawMap();});
+  $('aOk').addEventListener('click',async function(){if(M.draft.length<3){toast('Marque ao menos 3 cantos no mapa.');return;}var nome=$('aName').value.trim()||('Área '+(AREAS.length+1)),cores=['#2457C5','#17714A','#8A5300','#7B3FA0','#B3261E','#00796B'],a={id:'a'+Date.now(),nome:nome,pts:M.draft.slice(),e:$('aDrv').value,cor:cores[AREAS.length%cores.length]};AREAS.push(a);await dbPut('areas',a);M.mode='';M.draft=[];$('aName').value='';$('aDraw').classList.add('hidden');cv.style.cursor='grab';drawMap();rAreas();});
+  // dados
+  $('setSave').addEventListener('click',saveSettings);$('bkExp').addEventListener('click',backup);$('bkFile').addEventListener('change',function(e){if(e.target.files[0])restore(e.target.files[0]);e.target.value='';});
+  $('rtAnon').addEventListener('click',async function(){var lim=ymd(new Date(Date.now()-(+$('rtDays').value||90)*864e5)),ch=P.filter(function(p){return p.d<lim&&(p.ad||p.cp||p.la!=null);});if(!ch.length){toast('Nada a anonimizar.');return;}if(!confirm('Remover endereço, CEP e coordenadas de '+ch.length+' registros anteriores a '+lim+'? As estatísticas continuam.'))return;ch.forEach(function(p){p.ad='';p.cp='';delete p.la;delete p.lo;p.gs='';delete p.gcand;});await dbBulk('pacotes',ch);await dbClear('geocache');GC=new Map();await dbClear('geolog');GEOLOG=[];dirty();render();toast(ch.length+' registros anonimizados (cache de localização também limpo).');});
+  $('rtDel').addEventListener('click',function(){var d=$('rtDate').value;if(!d){toast('Escolha a data.');return;}wipe(function(p){return p.d<d;},'Apagar {n} registros anteriores a '+d+'? O cache de localização também será limpo.').then(async function(ok){if(!ok)return;var vivos=new Set(P.map(function(p){return p.id;})),fora=GEOLOG.filter(function(g){return !vivos.has(g.pid);});await dbBulkDel('geolog',fora.map(function(g){return g.id;}));GEOLOG=GEOLOG.filter(function(g){return vivos.has(g.pid);});await dbClear('geocache');GC=new Map();render();});});
+  $('rtAll').addEventListener('click',async function(){if(prompt('Isso apaga TODOS os dados deste sistema. Digite APAGAR para confirmar.')!=='APAGAR')return;for(var i=0;i<STORES.length;i++)await dbClear(STORES[i]);P=[];IMPORTS=[];AREAS=[];GEOLOG=[];GC=new Map();SET=Object.assign({},DEF);dirty();refreshFilters();render();toast('Tudo apagado.');});
+}
+(async function init(){var ok=await openDB();wire();if(!ok)$('dbWarn').classList.remove('hidden');else await loadAll();applyPeriod();go('inicio');})();
+})();
+</script>
+<script>
+/* PWA: instalação, atualização e estado offline. Independente do restante do sistema. */
+(function(){
+  var $=function(i){return document.getElementById(i);},defer=null,reg=null,standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  function net(){$('netBadge').classList.toggle('hidden',navigator.onLine);}
+  window.addEventListener('online',net);window.addEventListener('offline',net);net();
+  function showInstall(on){['btnInstall','btnInstall2'].forEach(function(i){$(i).classList.toggle('hidden',!on);});}
+  showInstall(false);$('btnInstall2').classList.remove('hidden');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defer=e;showInstall(true);status();});
+  window.addEventListener('appinstalled',function(){defer=null;showInstall(false);$('btnInstall2').classList.add('hidden');status('instalado');});
+  function doInstall(){if(!defer){alert('Para instalar: toque nos três pontinhos (⋮) do Chrome e escolha "Instalar aplicativo" ou "Adicionar à tela inicial".');return;}defer.prompt();defer.userChoice.then(function(){defer=null;showInstall(false);});}
+  $('btnInstall').addEventListener('click',doInstall);$('btnInstall2').addEventListener('click',doInstall);
+  function status(x){var t=standalone?'rodando como aplicativo instalado':x==='instalado'?'instalado':defer?'pronto para instalar':'rodando no navegador';
+    if(!('serviceWorker' in navigator))t+=' · sem suporte offline neste navegador';else if(navigator.serviceWorker.controller)t+=' · interface disponível offline';
+    $('pwaStatus').textContent=t;if(standalone)$('btnInstall2').classList.add('hidden');}
+  status();
+  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
+  var reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloading)return;if(!window.__hadController){window.__hadController=true;status();return;}reloading=true;location.reload();});
+  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='VERSION')$('pwaVer').textContent=e.data.version;});
+  function askVer(){var c=navigator.serviceWorker.controller;if(c)c.postMessage('GET_VERSION');}
+  function waiting(w){if(!w||!navigator.serviceWorker.controller)return;$('updBar').classList.remove('hidden');$('btnUpd').onclick=function(){$('btnUpd').disabled=true;w.postMessage('SKIP_WAITING');};}
+  window.__hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;
+    if(r.waiting)waiting(r.waiting);
+    r.addEventListener('updatefound',function(){var n=r.installing;if(!n)return;n.addEventListener('statechange',function(){if(n.state==='installed')waiting(r.waiting||n);});});
+    navigator.serviceWorker.ready.then(function(){status();askVer();});askVer();
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update().catch(function(){});});
+  }).catch(function(e){$('pwaStatus').textContent='erro ao ativar o modo offline: '+e.message;});
+  $('btnChkUpd').addEventListener('click',function(){if(!reg){alert('O modo offline não está ativo neste navegador.');return;}if(!navigator.onLine){alert('Sem internet agora. Tente novamente quando estiver conectado.');return;}
+    reg.update().then(function(){setTimeout(function(){if(reg.waiting)waiting(reg.waiting);else if(!reg.installing)alert('Você já está na versão mais recente.');},1200);}).catch(function(){alert('Não foi possível verificar agora.');});});
+})();
+</script>
+</body>
+</html>
